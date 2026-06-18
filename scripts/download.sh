@@ -9,22 +9,32 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 6.5 GB
+# Estimated disk usage after extraction: 6.5 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script writes all fetched artifacts to workspace-local paths so a
+# fresh clone can be prepared without relying on machine-specific caches.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/aime2025 data/downloads
+
+if [ ! -s data/aime2025/aime2025-I.jsonl ]; then
+  curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-I.jsonl \
+    -o data/aime2025/aime2025-I.jsonl
+fi
+if [ ! -s data/aime2025/aime2025-II.jsonl ]; then
+  curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-II.jsonl \
+    -o data/aime2025/aime2025-II.jsonl
+fi
+python data/prepare_aime2025.py
+
+if [ ! -s data/downloads/L1-Qwen-1.5B-Max/model.safetensors.index.json ]; then
+  hf download l3lab/L1-Qwen-1.5B-Max --local-dir data/downloads/L1-Qwen-1.5B-Max
+fi
+
+if [ ! -s data/downloads/DeepScaleR-1.5B-Preview/model.safetensors.index.json ]; then
+  hf download agentica-org/DeepScaleR-1.5B-Preview --local-dir data/downloads/DeepScaleR-1.5B-Preview
+fi

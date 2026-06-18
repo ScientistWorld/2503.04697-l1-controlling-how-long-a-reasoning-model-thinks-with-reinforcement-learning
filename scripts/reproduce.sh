@@ -15,10 +15,11 @@
 # so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
 set -e
+set -u
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+python data/prepare_aime2025.py
+bash scripts/baseline.sh
+bash scripts/method.sh
+bash scripts/evaluate.sh

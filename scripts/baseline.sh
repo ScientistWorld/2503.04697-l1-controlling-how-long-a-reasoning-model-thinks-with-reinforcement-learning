@@ -14,7 +14,23 @@
 #   bash scripts/baseline.sh <name>
 
 set -e
+set -u
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p outputs
+
+LIMIT="${LIMIT:-8}"
+BUDGETS="${BUDGETS:-512 1024}"
+
+python baseline/run_prompt_only.py \
+  --model data/downloads/DeepScaleR-1.5B-Preview \
+  --model-name deepscaler_prompt_only \
+  --data data/aime2025_eval.jsonl \
+  --output outputs/deepscaler_prompt_only_aime2025.jsonl \
+  --budgets ${BUDGETS} \
+  --limit "${LIMIT}" \
+  --temperature 0.6 \
+  --seed 0
+
+bash scripts/evaluate.sh

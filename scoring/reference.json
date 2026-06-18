@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "aime2025_short_512": {
+      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points; length error is a constraint metric for the reproduced benchmark.",
+      "weight": 0.45,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_generated_tokens": {"higher_is_better": false, "coefficient": -0.1},
+        "mean_abs_length_error_pct": {"higher_is_better": false, "coefficient": -0.5},
+        "rmse_length_error_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "soft_violation_rate": {"higher_is_better": false, "coefficient": -0.4},
+        "n_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
+        "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30}
+      }
+    },
+    "aime2025_short_1024": {
+      "description": "AIME2025 1024-token reasoning. Table 3 reports AIME2025 1024-token L1-Max accuracy; Table 5 reports prompt-only length-control failure for a base reasoning model.",
+      "weight": 0.55,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_generated_tokens": {"higher_is_better": false, "coefficient": -0.1},
+        "mean_abs_length_error_pct": {"higher_is_better": false, "coefficient": -0.5},
+        "rmse_length_error_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "soft_violation_rate": {"higher_is_better": false, "coefficient": -0.4},
+        "n_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
+        "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 6072, "mean_abs_length_error_pct": 493.0, "rmse_length_error_pct": 493.0, "soft_violation_rate": 100.0, "n_examples": 30}
+      }
+    }
+  }
+}

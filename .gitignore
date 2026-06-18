@@ -70,6 +70,15 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+data/downloads/
+outputs/
+checkpoints/*
+!checkpoints/.gitkeep
+method/l1/.git/
+method/l1/__pycache__/
+method/l1/**/*.pyc
+tmp/
+!tmp/.gitkeep
 .venv/
 venv/
 env/
@@ -84,6 +93,7 @@ shared/
 .envrc
 .claude/
 .codex/
+.git-shims/
 
 # Agent-generated scaffolding files
 codex/

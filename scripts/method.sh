@@ -7,8 +7,24 @@
 #   bash scripts/method.sh
 
 set -e
+set -u
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p outputs
+
+LIMIT="${LIMIT:-8}"
+BUDGETS="${BUDGETS:-512 1024}"
+
+python method/run_length_control.py \
+  --model data/downloads/L1-Qwen-1.5B-Max \
+  --model-name l1_max \
+  --mode max \
+  --data data/aime2025_eval.jsonl \
+  --output outputs/l1_max_aime2025.jsonl \
+  --budgets ${BUDGETS} \
+  --limit "${LIMIT}" \
+  --temperature 0.6 \
+  --seed 0
+
+bash scripts/evaluate.sh

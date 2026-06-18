@@ -16,4 +16,18 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system --index-url https://download.pytorch.org/whl/cu121 torch
+
+uv pip install --system \
+  transformers \
+  accelerate \
+  safetensors \
+  huggingface-hub \
+  pandas \
+  pyarrow \
+  numpy \
+  sympy \
+  datasets \
+  hydra-core \
+  omegaconf \
+  tabulate

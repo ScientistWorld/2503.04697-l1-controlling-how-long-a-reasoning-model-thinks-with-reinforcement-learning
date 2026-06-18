@@ -10,11 +10,16 @@
 # workspace or baked into the container before submitting.
 
 set -e
+set -u
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python data/prepare_aime2025.py
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+# Smoke run on a small AIME2025 slice at the paper's short-token budgets.
+# Full-scale paper training uses method/l1/main_ppo.py with LCPO/GRPO rewards;
+# this job evaluates released LCPO and baseline checkpoints without internet.
+LIMIT=4 BUDGETS="512 1024" bash scripts/baseline.sh
+LIMIT=4 BUDGETS="512 1024" bash scripts/method.sh
+
+python validate.py --compare

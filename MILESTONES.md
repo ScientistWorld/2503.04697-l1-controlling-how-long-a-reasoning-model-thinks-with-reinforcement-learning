@@ -2,20 +2,11 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-18 23:53] - none
+- Read the paper and identified LCPO-Exact and LCPO-Max as the core algorithms.
+- Cloned the official L1 implementation into `method/l1` and added a reusable local inference wrapper for released checkpoints.
+- Prepared AIME2025 data, scoring, scripts, and container setup for the first smoke job; no compute job has completed yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
