@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 6.5 GB
-# Estimated disk usage after extraction: 6.5 GB
+# Estimated total download size: 14 GB
+# Estimated disk usage after extraction: 14 GB
 #
 # This script writes all fetched artifacts to workspace-local paths so a
 # fresh clone can be prepared without relying on machine-specific caches.
@@ -32,9 +32,11 @@ fi
 python data/prepare_aime2025.py
 
 if [ ! -s data/downloads/L1-Qwen-1.5B-Max/model.safetensors.index.json ]; then
-  hf download l3lab/L1-Qwen-1.5B-Max --local-dir data/downloads/L1-Qwen-1.5B-Max
+  uv tool run --from huggingface-hub hf download l3lab/L1-Qwen-1.5B-Max \
+    --local-dir data/downloads/L1-Qwen-1.5B-Max
 fi
 
 if [ ! -s data/downloads/DeepScaleR-1.5B-Preview/model.safetensors.index.json ]; then
-  hf download agentica-org/DeepScaleR-1.5B-Preview --local-dir data/downloads/DeepScaleR-1.5B-Preview
+  uv tool run --from huggingface-hub hf download agentica-org/DeepScaleR-1.5B-Preview \
+    --local-dir data/downloads/DeepScaleR-1.5B-Preview
 fi

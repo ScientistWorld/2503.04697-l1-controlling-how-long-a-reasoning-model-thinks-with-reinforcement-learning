@@ -9,6 +9,7 @@
 - AIME2025 evaluation data has been prepared in `data/aime2025_eval.jsonl`.
 - The evaluator in `eval/score_length_control.py` reads method artifacts only and writes `scoring/scores.json`.
 - `python validate.py --reference-only` passes.
+- Continuation audit on 2026-06-18 found no existing `scoring/scores.json` or job outputs, so the milestone remains `none` pending a compute run.
 
 ## Results
 
@@ -25,6 +26,7 @@
 
 - Shared model storage was not writable in this environment, so required checkpoints were downloaded into `data/downloads/`, which is gitignored and repopulated by `scripts/download.sh`.
 - The first run uses released L1-Max weights rather than retraining LCPO from scratch. The official training implementation is included for auditability and future expansion.
+- Fixed a reproducibility issue in `scripts/download.sh`: the script now invokes the Hugging Face CLI through `uv tool run` instead of assuming an `hf` executable is already installed, and the size estimate now reflects both checkpoints.
 
 ## Deviations from Paper
 
