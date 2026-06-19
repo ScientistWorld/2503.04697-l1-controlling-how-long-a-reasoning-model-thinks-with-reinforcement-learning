@@ -27,4 +27,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/score_length_control.py --input-dir outputs --output scoring/scores.json
+python3 eval/score_length_control.py --input-dir outputs --output scoring/scores.json

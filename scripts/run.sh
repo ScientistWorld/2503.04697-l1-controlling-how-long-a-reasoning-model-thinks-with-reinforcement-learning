@@ -14,7 +14,7 @@ set -u
 
 cd /home/user
 
-python data/prepare_aime2025.py
+python3 data/prepare_aime2025.py
 
 # Smoke run on a small AIME2025 slice at the paper's short-token budgets.
 # Full-scale paper training uses method/l1/main_ppo.py with LCPO/GRPO rewards;
@@ -22,4 +22,4 @@ python data/prepare_aime2025.py
 LIMIT=4 BUDGETS="512 1024" bash scripts/baseline.sh
 LIMIT=4 BUDGETS="512 1024" bash scripts/method.sh
 
-python validate.py --compare
+python3 validate.py --compare

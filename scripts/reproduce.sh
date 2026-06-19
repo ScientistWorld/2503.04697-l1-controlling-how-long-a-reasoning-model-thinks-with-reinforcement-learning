@@ -19,7 +19,7 @@ set -u
 
 cd /home/user
 
-python data/prepare_aime2025.py
+python3 data/prepare_aime2025.py
 bash scripts/baseline.sh
 bash scripts/method.sh
 bash scripts/evaluate.sh

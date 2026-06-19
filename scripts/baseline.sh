@@ -23,7 +23,7 @@ mkdir -p outputs
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
 
-python baseline/run_prompt_only.py \
+python3 baseline/run_prompt_only.py \
   --model data/downloads/DeepScaleR-1.5B-Preview \
   --model-name deepscaler_prompt_only \
   --data data/aime2025_eval.jsonl \

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test the packaged LCPO benchmark: run prompt-only DeepScaleR and released L1-Max on 4 AIME2025 examples at 512/1024 budgets, then write scores.json."
+notes: "Retry smoke test after fixing scripts to call python3: run prompt-only DeepScaleR and released L1-Max on 4 AIME2025 examples at 512/1024 budgets, then write scores.json."

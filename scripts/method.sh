@@ -16,7 +16,7 @@ mkdir -p outputs
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
 
-python method/run_length_control.py \
+python3 method/run_length_control.py \
   --model data/downloads/L1-Qwen-1.5B-Max \
   --model-name l1_max \
   --mode max \

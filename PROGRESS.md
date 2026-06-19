@@ -27,6 +27,7 @@
 - Shared model storage was not writable in this environment, so required checkpoints were downloaded into `data/downloads/`, which is gitignored and repopulated by `scripts/download.sh`.
 - The first run uses released L1-Max weights rather than retraining LCPO from scratch. The official training implementation is included for auditability and future expansion.
 - Fixed a reproducibility issue in `scripts/download.sh`: the script now invokes the Hugging Face CLI through `uv tool run` instead of assuming an `hf` executable is already installed, and the size estimate now reflects both checkpoints.
+- Job `81c883bb-4e5` failed before running the method because the container provides `python3` but not `python`. All shell scripts now invoke `python3` explicitly.
 
 ## Deviations from Paper
 
