@@ -59,7 +59,7 @@ The primary benefit metric is answer accuracy: the percent of examples whose fin
 
 ## Baselines and Targets
 
-The paper compares length-controlled models against unmodified reasoning models prompted with length instructions and against S1-style budget forcing. The minimum benchmark here compares a released length-controlled checkpoint to an unmodified DeepScaleR reasoning checkpoint under the same prompts and decoding settings.
+The benchmark compares submitted length-controlled systems against two reference behaviors: an instruction-only system that receives the same budget request, and a hard-budget system that forces an answer after the budget is exhausted. These baselines check whether improvements come from genuine budget-aware reasoning rather than simply generating longer outputs or truncating mid-solution.
 
 ## Evaluation Protocol
 
@@ -321,6 +321,45 @@ Evaluation reads JSONL generation artifacts from `outputs/`. Each record contain
 ### Iteration 7: gpt-5.5 (packager)
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 2m | **GPU**: 0.0h
+- **Jobs**: 12 total (9 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-19 02:55] - core_claim
+- Existing full 30-example AIME2025 runs show L1-Max produces nonzero math accuracy at 512 and 1024 token budgets while satisfying the max-budget constraint.
+- Prompt-only DeepScaleR fails the length-control constraint on every example, and S1 budget forcing is implemented as an additional baseline.
+- The next submitted job reruns the full benchmark and adds the released L1-Exact checkpoint as an additional LCPO setting.
+
+### [2026-06-19 02:58] - core_claim
+- Continuation audit verified that the implementation is not a surrogate: the workspace contains the official LCPO/GRPO reward and training code, and the benchmark runs released L1 checkpoints.
+- `eval/` scores JSONL artifacts without importing `method/`, and `python3 validate.py --compare` passes on existing reproduced outputs.
+- No L1-Exact output artifact is present yet, so the expansion benchmark is being resubmitted without claiming `core_claim_plus` early.
+
+### [2026-06-19 04:02] - core_claim
+- Job `5f204a82-827` timed out after regenerating prompt-only and S1 artifacts but before writing L1-Max or L1-Exact outputs.
+- The next submission skips completed baselines and runs only the L1 method stage so the missing proposed-method artifacts can be produced within the one-hour job limit.
+
+### [2026-06-19 04:30] - core_claim
+- Job `f201ad17-669` successfully produced full L1-Max and L1-Exact artifacts for the 30-example AIME2025 benchmark and validation passed.
+- L1-Exact shows nonzero accuracy and much lower exact-length error than L1-Max, but the score file also exposed an incomplete S1 1024-budget artifact from the previous timeout.
+- The next submission reruns only S1 before promoting the milestone to `core_claim_plus`.
+
+### [2026-06-19 04:52] - core_claim_plus
+- Job `c1ef88a8-4e9` reran S1 only and restored full 30-example coverage for both 512 and 1024 token budgets.
+- Final scores include L1-Max, prompt-only DeepScaleR, and S1 budget forcing across both AIME2025 short-budget experiments, plus the reference-comparable L1-Exact row at 1024 tokens.
+- L1-Exact provides an additional LCPO setting: it preserves nonzero accuracy while improving exact-length tracking relative to L1-Max at 1024 tokens.
+
+### [2026-06-19 05:08] - core_claim_plus
+- Validation attempt 1 flagged the previous 512-token L1-Exact reference value as inconsistent with reproduced outputs.
+- Re-reading the paper showed that the exact AIME2025 L1-Exact reference is reported for the 1024-token setting, not as a comparable 512-token table value in the markdown.
+- The unsupported 512-token L1-Exact paper-comparison row was removed from official scoring; validation now passes with the milestone unchanged.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
 - **Jobs**: 12 total (9 completed, 3 failed)
 
 <details>
