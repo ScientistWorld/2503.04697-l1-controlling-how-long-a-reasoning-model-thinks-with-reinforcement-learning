@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits the train/test evaluation job.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: manifest-based split, independent test scoring, budget-aware accuracy metrics, underuse check, complete metric descriptions. Notes: no runtime evaluation run by design."
+notes: "CPU-only scoring run: execute evaluate_train.sh and evaluate_test.sh over existing outputs artifacts."
