@@ -1,6 +1,6 @@
-# This iteration submits the train/test evaluation job.
-action: submit
+# Train/test evaluation split completed.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU-only scoring rerun after split rebalance to avoid all-zero held-out budget-aware accuracy saturation."
+notes: "Manifest 15/15 AIME split; 80 train and 80 test metric values; l1_max strict budget accuracy 512 train/test 0.0/6.7 and 1024 train/test 6.7/6.7; caveat: small split variance and prompt-only has higher raw accuracy while violating length constraints."
