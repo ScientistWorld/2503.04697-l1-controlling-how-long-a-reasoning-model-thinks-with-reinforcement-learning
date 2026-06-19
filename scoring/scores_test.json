@@ -1,0 +1,114 @@
+{
+  "_metadata": {
+    "method_source": "outputs",
+    "slice": "test",
+    "split_manifest": "/home/user/eval/test/split_ids.json",
+    "split_rule": "Held-out slice defined by eval/test/split_ids.json and scored from submitted output artifacts."
+  },
+  "experiments": {
+    "aime2025_short_1024": {
+      "results": {
+        "deepscaler_prompt_only": {
+          "accuracy": 26.666666666666668,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 282.03125,
+          "mean_generated_tokens": 3912.0,
+          "n_examples": 15,
+          "rmse_length_error_pct": 285.52213924368635,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 100.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
+        },
+        "l1_exact": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 21.901041666666668,
+          "mean_generated_tokens": 907.7333333333333,
+          "n_examples": 15,
+          "rmse_length_error_pct": 27.633739441148787,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 6.666666666666667,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 13.333333333333334
+        },
+        "l1_max": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 33.6328125,
+          "mean_generated_tokens": 679.6,
+          "n_examples": 15,
+          "rmse_length_error_pct": 37.71600185139322,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 0.0
+        },
+        "s1_budget": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 5.87890625,
+          "mean_generated_tokens": 1084.2,
+          "n_examples": 15,
+          "rmse_length_error_pct": 6.040652836766564,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
+        }
+      }
+    },
+    "aime2025_short_512": {
+      "results": {
+        "deepscaler_prompt_only": {
+          "accuracy": 13.333333333333334,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 681.9140625,
+          "mean_generated_tokens": 4003.4,
+          "n_examples": 15,
+          "rmse_length_error_pct": 683.8027080186597,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 100.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
+        },
+        "l1_exact": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 21.40625,
+          "mean_generated_tokens": 431.6,
+          "n_examples": 15,
+          "rmse_length_error_pct": 24.14608133455829,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 13.333333333333334
+        },
+        "l1_max": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 13.333333333333334,
+          "mean_abs_length_error_pct": 49.661458333333336,
+          "mean_generated_tokens": 258.26666666666665,
+          "n_examples": 15,
+          "rmse_length_error_pct": 53.7455617565641,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 6.666666666666667
+        },
+        "s1_budget": {
+          "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
+          "mean_abs_length_error_pct": 12.5,
+          "mean_generated_tokens": 576.0,
+          "n_examples": 15,
+          "rmse_length_error_pct": 12.5,
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
+        }
+      }
+    }
+  }
+}
