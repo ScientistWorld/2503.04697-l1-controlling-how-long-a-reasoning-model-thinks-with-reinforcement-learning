@@ -1,7 +1,7 @@
 {
   "experiments": {
     "aime2025_short_512": {
-      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points for the L1-Max 512-budget operating region, and Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. L1-Exact and S1 are evaluated in scores.json but omitted from 512-budget paper metric values because the markdown does not provide exact AIME2025 512-token table numbers for those rows.",
+      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points for the L1-Max 512-budget operating region, and Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. S1 is evaluated in scores.json but omitted from 512-budget paper metric values because the markdown does not provide exact AIME2025 512-token table numbers for that row. L1-Exact is scored only at 1024 tokens, where the paper reports an exact AIME2025 reference row.",
       "weight": 0.45,
       "primary_metric": "accuracy",
       "metrics": {

@@ -15,6 +15,7 @@ mkdir -p outputs
 
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
+EXACT_BUDGETS="${EXACT_BUDGETS:-1024}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-2048}"
 
 python3 method/run_length_control.py \
@@ -35,7 +36,7 @@ python3 method/run_length_control.py \
   --mode exact \
   --data data/aime2025_eval.jsonl \
   --output outputs/l1_exact_aime2025.jsonl \
-  --budgets ${BUDGETS} \
+  --budgets ${EXACT_BUDGETS} \
   --limit "${LIMIT}" \
   --temperature 0.6 \
   --seed 0 \
