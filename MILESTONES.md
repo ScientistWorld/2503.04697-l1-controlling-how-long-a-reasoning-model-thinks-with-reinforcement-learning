@@ -28,4 +28,4 @@
 - Prompt-only DeepScaleR achieved higher raw accuracy but violated the requested budget on 100.0% of examples, demonstrating the paper's core claim that LCPO-trained L1-Max provides useful reasoning under controlled token budgets.
 
 ## Stop Justification
-- Stopped at `core_claim` because the central L1-Max length-control claim is reproduced on the full AIME2025 benchmark slice in this gym. Remaining extensions are L1-Exact, other datasets, and additional token budgets.
+- Completed at milestone `core_claim`.
