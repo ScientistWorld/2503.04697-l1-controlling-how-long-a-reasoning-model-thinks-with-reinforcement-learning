@@ -109,6 +109,8 @@ def main() -> None:
                 # turn causes Qwen-style reasoning models to start a new
                 # <think> block instead of answering.
                 final_cue = "\nFinal Answer:"
+                if "</think>" not in thinking_text[-128:]:
+                    final_cue = "\n</think>\n\nFinal Answer:"
                 cue_ids = tokenizer(final_cue, add_special_tokens=False, return_tensors="pt")[
                     "input_ids"
                 ].to(model.device)

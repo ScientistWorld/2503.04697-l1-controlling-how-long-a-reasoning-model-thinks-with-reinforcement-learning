@@ -23,3 +23,7 @@
 ### [2026-06-19 01:51] - core_claim
 - S1 job completed and generated artifacts, but inspection found the final-answer cue was encoded as a new chat turn and restarted reasoning.
 - Fixed S1 to append the `Final Answer:` cue directly to the current token sequence and prepared a rerun.
+
+### [2026-06-19 02:19] - core_claim
+- S1 rerun completed with nonzero accuracy and passing validation.
+- Inspection showed the final cue still appeared inside an open reasoning block, so the S1 intervention now closes `</think>` before requesting the final answer.

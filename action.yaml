@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun the fixed S1 budget-forcing baseline on AIME2025 512/1024 budgets after correcting the final-answer cue to continue the same token sequence."
+notes: "Rerun S1 budget forcing with the final-answer cue placed after a closed reasoning block, then re-score the 512/1024 AIME2025 comparison."

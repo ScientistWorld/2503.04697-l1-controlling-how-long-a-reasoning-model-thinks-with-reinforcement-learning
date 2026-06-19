@@ -15,6 +15,7 @@
 - Job `e7f91af2-0b5` successfully ran the full 30-example AIME2025 evaluation for both L1-Max and prompt-only DeepScaleR.
 - Continuation audit on 2026-06-19 verified that `method/l1` contains the paper's LCPO/GRPO reward and training computation, that evaluation does not import from `method/`, and that existing scores are generated from JSONL artifacts rather than copied paper values.
 - Job `294e988a-4ad` completed the first S1 budget-forcing run, but inspection showed the forced-answer phase re-opened a new chat turn and caused the model to start a fresh `<think>` block.
+- Job `b81b7134-850` reran S1 with token-level continuation and recovered nonzero accuracy, but examples showed the final-answer cue was still inside an unclosed `<think>` span, so the model often kept reasoning instead of answering.
 
 ## Results
 
@@ -45,6 +46,7 @@
 - Job `e7f91af2-0b5` completed all 30 AIME2025 examples at 512 and 1024 budgets with a 4096-token generation cap, and `python validate.py --compare` passed.
 - Continuation audit found the newly added S1 baseline code but no completed `outputs/s1_budget_aime2025.jsonl` artifact yet, so the next submitted job is reserved for that comparison.
 - Job `294e988a-4ad` produced valid JSONL and passed validation, but S1 accuracy was 0.0% because the baseline implementation inserted the final-answer request through a fresh chat template. `baseline/run_s1_budget.py` now appends `Final Answer:` directly to the generated token sequence, preserving the truncated reasoning context.
+- Job `b81b7134-850` improved S1 to 3.33% accuracy at both 512 and 1024 budgets while preserving exact budget lengths. A further S1 fix now closes an open reasoning block before the final-answer cue, matching the intended budget-forcing intervention more closely for DeepScaleR/Qwen-style outputs.
 
 ## Deviations from Paper
 
