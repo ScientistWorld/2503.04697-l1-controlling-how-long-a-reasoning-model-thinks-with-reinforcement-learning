@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim_plus
-notes: "Reproduced the core L1-Max claim and added L1-Exact as a second LCPO setting on AIME2025 short-budget experiments. Final scores and artifacts cover L1-Max, L1-Exact, prompt-only, and S1 with 30 examples at both 512 and 1024 budgets."
+notes: "Reproduced the core L1-Max claim and added L1-Exact as a second LCPO setting on the reference-comparable 1024-token AIME2025 experiment. Final scores cover L1-Max, prompt-only, and S1 at 512/1024 plus L1-Exact at 1024, with all scored rows using 30 examples."

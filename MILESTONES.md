@@ -25,5 +25,10 @@
 
 ### [2026-06-19 04:52] - core_claim_plus
 - Job `c1ef88a8-4e9` reran S1 only and restored full 30-example coverage for both 512 and 1024 token budgets.
-- Final scores include L1-Max, L1-Exact, prompt-only DeepScaleR, and S1 budget forcing across both AIME2025 short-budget experiments.
-- L1-Exact provides an additional LCPO setting: it preserves nonzero accuracy while improving exact-length tracking relative to L1-Max.
+- Final scores include L1-Max, prompt-only DeepScaleR, and S1 budget forcing across both AIME2025 short-budget experiments, plus the reference-comparable L1-Exact row at 1024 tokens.
+- L1-Exact provides an additional LCPO setting: it preserves nonzero accuracy while improving exact-length tracking relative to L1-Max at 1024 tokens.
+
+### [2026-06-19 05:08] - core_claim_plus
+- Validation attempt 1 flagged the previous 512-token L1-Exact reference value as inconsistent with reproduced outputs.
+- Re-reading the paper showed that the exact AIME2025 L1-Exact reference is reported for the 1024-token setting, not as a comparable 512-token table value in the markdown.
+- The unsupported 512-token L1-Exact paper-comparison row was removed from official scoring; validation now passes with the milestone unchanged.

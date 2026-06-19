@@ -1,7 +1,7 @@
 {
   "experiments": {
     "aime2025_short_512": {
-      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points; Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. S1 is evaluated in scores.json but omitted from paper reference values because the markdown does not provide exact AIME2025 S1 table numbers.",
+      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points for the L1-Max 512-budget operating region, and Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. L1-Exact and S1 are evaluated in scores.json but omitted from 512-budget paper metric values because the markdown does not provide exact AIME2025 512-token table numbers for those rows.",
       "weight": 0.45,
       "primary_metric": "accuracy",
       "metrics": {
@@ -14,7 +14,6 @@
       },
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "soft_violation_rate": 2.3, "n_examples": 30},
-        "l1_exact": {"type": "proposed", "accuracy": 9.2, "mean_generated_tokens": 880, "n_examples": 30},
         "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
         "s1_budget": {"type": "baseline"}
       }

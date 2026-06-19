@@ -36,10 +36,11 @@
   - 512 budget: S1 accuracy 0.0%, mean 576 generated tokens, over-budget violation 0.0%.
   - 1024 budget: S1 accuracy 3.33%, mean 1083 generated tokens, over-budget violation 0.0%.
 - The S1 comparison gives an additional baseline but does not support claiming `core_claim_plus`: L1-Max beats S1 at 1024 tokens and ties or trails depending on the S1 cue variant at 512 tokens, while both obey the hard budget.
-- L1-Exact expansion scores from 30 examples per budget:
+- L1-Exact expansion artifact analysis from 30 examples per budget:
   - 512 budget: L1-Exact accuracy 3.33%, mean 423 generated tokens, mean absolute length error 22.49%, over-budget violation 0.0%.
   - 1024 budget: L1-Exact accuracy 6.67%, mean 912 generated tokens, mean absolute length error 21.42%, over-budget violation 3.33%.
-- L1-Exact improves exact-length tracking over L1-Max on both budgets while preserving nonzero accuracy, supporting `core_claim_plus` as an additional LCPO setting beyond the initial L1-Max reproduction.
+- The official `scores.json` includes L1-Exact at 1024 tokens, where Table 3 provides an exact AIME2025 reference value. The 512-token L1-Exact artifact is documented above but omitted from official scores because the paper markdown does not provide an exact comparable AIME2025 512-token reference row.
+- L1-Exact improves exact-length tracking over L1-Max at 1024 tokens while preserving nonzero accuracy, supporting `core_claim_plus` as an additional LCPO setting beyond the initial L1-Max reproduction.
 
 ## Remaining
 
@@ -63,6 +64,7 @@
 - Job `5f204a82-827` was killed by the 3600-second scheduler timeout after completing baseline generation and loading the first L1 checkpoint. The next job preserves existing outputs and runs only `scripts/method.sh` with a 2048-token generation cap, which is still above both evaluated target budgets.
 - Job `f201ad17-669` succeeded, but because it evaluated all files in `outputs/`, it revealed that the S1 output from the previous timed-out job contains only 8 examples at the 1024-token budget. `scripts/baseline.sh` now supports `RUN_PROMPT_ONLY=0` so the next job can rerun only S1.
 - Job `c1ef88a8-4e9` resolved the incomplete S1 artifact and `python3 validate.py --compare` passed with all reproduced rows at 30 examples per budget.
+- Validation attempt 1 after the final done signal flagged `aime2025_short_512.l1_exact` because an earlier reference row used the paper's Table 1 AIME value (9.2 accuracy, 880 tokens) as if it were the AIME2025 512-token target. Re-reading the paper showed that exact AIME2025 L1-Exact values are available for the 1024-token setting in Table 3, but not for 512 tokens in the markdown. `reference.json` and `scores.json` now omit the unsupported 512-token L1-Exact paper-comparison row, while preserving the generated artifact for audit.
 
 ## Deviations from Paper
 
@@ -88,3 +90,4 @@
 - The S1 baseline is implemented from the paper's described budget-forcing procedure using the same accessible DeepScaleR checkpoint. Exact AIME2025 S1 table values are not reported in the paper markdown, so the S1 row will be interpreted as a reproduced comparison rather than an exact table match.
 - The final S1 intervention closes an open Qwen-style `<think>` block before inserting `Final Answer:`. This is a formatting adaptation of the paper's "insert Final Answer" intervention so the local model actually exits reasoning mode.
 - `reference.json` intentionally omits numeric S1 paper metrics because the paper markdown does not provide exact AIME2025 S1 table values; S1 remains in `scores.json` as an implemented baseline.
+- `scores.json` intentionally omits the 512-token L1-Exact artifact from official scoring because the paper markdown does not provide an exact AIME2025 512-token L1-Exact reference value. The 1024-token L1-Exact row remains scored against Table 3.

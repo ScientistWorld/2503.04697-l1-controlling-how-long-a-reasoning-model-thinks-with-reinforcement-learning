@@ -33,6 +33,17 @@ def read_jsonl(path: Path):
                 yield json.loads(line)
 
 
+def load_reference_pairs(path: Path) -> set[tuple[str, str]] | None:
+    if not path.exists():
+        return None
+    reference = json.loads(path.read_text())
+    pairs: set[tuple[str, str]] = set()
+    for exp_name, exp in reference.get("experiments", {}).items():
+        for method_name in exp.get("results", {}):
+            pairs.add((exp_name, method_name))
+    return pairs
+
+
 def summarize(rows: list[dict]) -> dict[str, float]:
     n = len(rows)
     if n == 0:
@@ -65,8 +76,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path, default=Path("outputs"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
+    parser.add_argument("--reference", type=Path, default=Path("scoring/reference.json"))
     args = parser.parse_args()
 
+    reference_pairs = load_reference_pairs(args.reference)
     by_exp_method: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for path in sorted(args.input_dir.glob("*.jsonl")):
         for row in read_jsonl(path):
@@ -77,7 +90,10 @@ def main() -> None:
                 exp = "aime2025_short_1024"
             else:
                 exp = f"{row['dataset']}_{budget}"
-            by_exp_method[(exp, row["model_name"])].append(row)
+            key = (exp, row["model_name"])
+            if reference_pairs is not None and key not in reference_pairs:
+                continue
+            by_exp_method[key].append(row)
 
     scores: dict = {"experiments": {}}
     for (exp, method), rows in sorted(by_exp_method.items()):
