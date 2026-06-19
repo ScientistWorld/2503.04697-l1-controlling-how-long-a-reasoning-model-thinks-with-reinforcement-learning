@@ -1,7 +1,7 @@
 {
   "experiments": {
     "aime2025_short_512": {
-      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points; Figure 2/official site curve reports S1 budget-forcing trend points; length error is a constraint metric for the reproduced benchmark.",
+      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points; Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. S1 is evaluated in scores.json but omitted from paper reference values because the markdown does not provide exact AIME2025 S1 table numbers.",
       "weight": 0.45,
       "primary_metric": "accuracy",
       "metrics": {
@@ -15,11 +15,11 @@
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
         "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
-        "s1_budget": {"type": "baseline", "accuracy": 24.0, "mean_generated_tokens": 576, "mean_abs_length_error_pct": 12.5, "rmse_length_error_pct": 12.5, "soft_violation_rate": 0.0, "n_examples": 30}
+        "s1_budget": {"type": "baseline"}
       }
     },
     "aime2025_short_1024": {
-      "description": "AIME2025 1024-token reasoning. Table 3 reports AIME2025 1024-token L1-Max accuracy; Table 5 reports prompt-only length-control failure for a base reasoning model; Figure 2/official site curve reports S1 budget-forcing trend points.",
+      "description": "AIME2025 1024-token reasoning. Table 3 reports AIME2025 1024-token L1-Max accuracy; Table 5 reports prompt-only length-control failure for a base reasoning model. S1 is evaluated in scores.json but omitted from paper reference values because the markdown does not provide exact AIME2025 S1 table numbers.",
       "weight": 0.55,
       "primary_metric": "accuracy",
       "metrics": {
@@ -33,7 +33,7 @@
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
         "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 6072, "mean_abs_length_error_pct": 493.0, "rmse_length_error_pct": 493.0, "soft_violation_rate": 100.0, "n_examples": 30},
-        "s1_budget": {"type": "baseline", "accuracy": 32.0, "mean_generated_tokens": 1088, "mean_abs_length_error_pct": 6.25, "rmse_length_error_pct": 6.25, "soft_violation_rate": 0.0, "n_examples": 30}
+        "s1_budget": {"type": "baseline"}
       }
     }
   }

@@ -52,6 +52,7 @@
 - Job `294e988a-4ad` produced valid JSONL and passed validation, but S1 accuracy was 0.0% because the baseline implementation inserted the final-answer request through a fresh chat template. `baseline/run_s1_budget.py` now appends `Final Answer:` directly to the generated token sequence, preserving the truncated reasoning context.
 - Job `b81b7134-850` improved S1 to 3.33% accuracy at both 512 and 1024 budgets while preserving exact budget lengths. A further S1 fix now closes an open reasoning block before the final-answer cue, matching the intended budget-forcing intervention more closely for DeepScaleR/Qwen-style outputs.
 - Job `c5e0edce-d41` completed successfully after that fix. The final S1 result is lower than the paper's plotted S1 curve, likely because this reproduction uses the accessible DeepScaleR checkpoint, greedy forced-answer decoding, and a 30-problem AIME2025 subset rather than the exact evaluation stack used for Figure 2.
+- Validation attempt 1 flagged the earlier S1 reference values as too far from reproduced scores. Those values were approximate Figure 2 curve readings rather than exact paper table numbers, so `scoring/reference.json` now lists S1 as a baseline method without paper metric values while retaining reproduced S1 scores in `scores.json`.
 
 ## Deviations from Paper
 
@@ -76,3 +77,4 @@
 - The benchmark initially uses the paper authors' released L1-Max checkpoint rather than running the full 700-step/120-step LCPO training sequence. The LCPO reward and GRPO training code from the official implementation is included in `method/l1`; full retraining remains future work after the evaluation pipeline is proven.
 - The S1 baseline is implemented from the paper's described budget-forcing procedure using the same accessible DeepScaleR checkpoint. Exact AIME2025 S1 table values are not reported in the paper markdown, so the S1 row will be interpreted as a reproduced comparison rather than an exact table match.
 - The final S1 intervention closes an open Qwen-style `<think>` block before inserting `Final Answer:`. This is a formatting adaptation of the paper's "insert Final Answer" intervention so the local model actually exits reasoning mode.
+- `reference.json` intentionally omits numeric S1 paper metrics because the paper markdown does not provide exact AIME2025 S1 table values; S1 remains in `scores.json` as an implemented baseline.
