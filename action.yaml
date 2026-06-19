@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the newly added S1 budget-forcing baseline on AIME2025 512/1024 budgets, then re-score existing L1-Max and prompt-only artifacts."
+notes: "Rerun the fixed S1 budget-forcing baseline on AIME2025 512/1024 budgets after correcting the final-answer cue to continue the same token sequence."

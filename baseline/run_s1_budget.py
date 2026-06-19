@@ -104,15 +104,19 @@ def main() -> None:
                 thinking_text = tokenizer.decode(thinking_new, skip_special_tokens=False)
 
                 # S1 budget forcing: after the thinking budget is exhausted,
-                # append an explicit final-answer request instead of letting the
-                # model continue unconstrained.
-                forced_messages = [
-                    {"role": "user", "content": thinking_prompt},
-                    {"role": "assistant", "content": thinking_text},
-                    {"role": "user", "content": "The final Answer is:"},
-                ]
-                forced_inputs = {k: v.to(model.device) for k, v in encode_chat(tokenizer, forced_messages).items()}
-                forced_input_ids = forced_inputs["input_ids"]
+                # continue the same assistant response with an inserted final
+                # answer cue. Re-wrapping the partial reasoning in a fresh chat
+                # turn causes Qwen-style reasoning models to start a new
+                # <think> block instead of answering.
+                final_cue = "\nFinal Answer:"
+                cue_ids = tokenizer(final_cue, add_special_tokens=False, return_tensors="pt")[
+                    "input_ids"
+                ].to(model.device)
+                forced_input_ids = torch.cat([thinking_ids.to(model.device), cue_ids], dim=-1)
+                forced_inputs = {
+                    "input_ids": forced_input_ids,
+                    "attention_mask": torch.ones_like(forced_input_ids, device=model.device),
+                }
                 with torch.no_grad():
                     final_ids = model.generate(
                         **forced_inputs,
@@ -123,7 +127,7 @@ def main() -> None:
                     )
                 final_new = final_ids[0, forced_input_ids.shape[-1] :]
                 final_text = tokenizer.decode(final_new, skip_special_tokens=False)
-                response = thinking_text + "\nThe final Answer is:" + final_text
+                response = thinking_text + final_cue + final_text
                 record = {
                     "id": ex["id"],
                     "dataset": ex["dataset"],

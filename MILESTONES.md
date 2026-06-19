@@ -19,3 +19,7 @@
 ### [2026-06-19 01:24] - core_claim
 - Continuation audit restored the milestone after checking that the implementation includes the paper's LCPO reward/training code and that evaluation reads generated artifacts independently.
 - Kept the follow-up S1 budget-forcing job queued to test an additional comparison beyond the minimum core claim.
+
+### [2026-06-19 01:51] - core_claim
+- S1 job completed and generated artifacts, but inspection found the final-answer cue was encoded as a new chat turn and restarted reasoning.
+- Fixed S1 to append the `Final Answer:` cue directly to the current token sequence and prepared a rerun.
