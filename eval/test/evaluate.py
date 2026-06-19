@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
@@ -14,7 +13,7 @@ from typing import Iterable
 
 
 SLICE = "test"
-SPLIT_SEED = "length-control-aime2025-v1"
+DEFAULT_SPLIT = Path(__file__).with_name("split_ids.json")
 
 
 def normalize_answer(text: str) -> str:
@@ -46,31 +45,11 @@ def load_reference_experiments(path: Path) -> set[str] | None:
     return set(reference.get("experiments", {}).keys())
 
 
-def load_dataset_ids(path: Path) -> dict[str, list[str]]:
+def load_split_ids(path: Path) -> dict[str, set[str]]:
     if not path.exists():
-        return {}
-    ids_by_dataset: dict[str, list[str]] = defaultdict(list)
-    for row in read_jsonl(path):
-        dataset = str(row.get("dataset", ""))
-        example_id = str(row.get("id", ""))
-        if dataset and example_id:
-            ids_by_dataset[dataset].append(example_id)
-    return {dataset: sorted(set(ids)) for dataset, ids in ids_by_dataset.items()}
-
-
-def load_train_methods(path: Path) -> dict[str, set[str]] | None:
-    if not path.exists():
-        return None
-    train_scores = json.loads(path.read_text())
-    experiments = train_scores.get("experiments", train_scores)
-    methods_by_exp: dict[str, set[str]] = {}
-    for exp_name, exp_data in experiments.items():
-        if str(exp_name).startswith("_") or not isinstance(exp_data, dict):
-            continue
-        methods = exp_data.get("results", exp_data)
-        if isinstance(methods, dict):
-            methods_by_exp[str(exp_name)] = {str(name) for name in methods if not str(name).startswith("_")}
-    return methods_by_exp
+        raise FileNotFoundError(f"Missing split manifest: {path}")
+    data = json.loads(path.read_text())
+    return {str(dataset): {str(example_id) for example_id in ids} for dataset, ids in data.items()}
 
 
 def experiment_name(row: dict) -> str:
@@ -82,37 +61,10 @@ def experiment_name(row: dict) -> str:
     return f"{row['dataset']}_{budget}"
 
 
-def stable_order_key(dataset: str, example_id: str) -> str:
-    value = f"{SPLIT_SEED}:{dataset}:{example_id}".encode("utf-8")
-    return hashlib.sha256(value).hexdigest()
-
-
-def split_memberships(rows: list[dict], dataset_ids: dict[str, list[str]]) -> dict[tuple[str, int], set[str]]:
-    observed: dict[tuple[str, int], set[str]] = defaultdict(set)
-    for row in rows:
-        dataset = str(row["dataset"])
-        budget = abs(int(row["target_tokens"]))
-        example_id = str(row.get("id") or hashlib.sha256(str(row.get("question", "")).encode("utf-8")).hexdigest())
-        observed[(dataset, budget)].add(example_id)
-
-    memberships: dict[tuple[str, int], set[str]] = {}
-    for key, observed_ids in observed.items():
-        dataset, _budget = key
-        base_ids = dataset_ids.get(dataset)
-        ids = [example_id for example_id in base_ids or [] if example_id in observed_ids]
-        if not ids:
-            ids = sorted(observed_ids)
-        ordered = sorted(ids, key=lambda example_id: stable_order_key(dataset, example_id))
-        midpoint = len(ordered) // 2
-        memberships[key] = set(ordered[midpoint:])
-    return memberships
-
-
-def belongs_to_slice(row: dict, memberships: dict[tuple[str, int], set[str]]) -> bool:
+def belongs_to_slice(row: dict, split_ids: dict[str, set[str]]) -> bool:
     dataset = str(row["dataset"])
-    budget = abs(int(row["target_tokens"]))
-    example_id = str(row.get("id") or hashlib.sha256(str(row.get("question", "")).encode("utf-8")).hexdigest())
-    return example_id in memberships.get((dataset, budget), set())
+    example_id = str(row.get("id", ""))
+    return example_id in split_ids.get(dataset, set())
 
 
 def summarize(rows: list[dict]) -> dict[str, float]:
@@ -120,11 +72,14 @@ def summarize(rows: list[dict]) -> dict[str, float]:
     if n == 0:
         return {
             "accuracy": 0.0,
+            "strict_budget_accuracy": 0.0,
+            "soft_budget_accuracy": 0.0,
             "mean_generated_tokens": 0.0,
             "mean_abs_length_error_pct": 100.0,
             "rmse_length_error_pct": 100.0,
             "soft_violation_rate": 100.0,
             "strict_violation_rate": 100.0,
+            "extreme_underuse_rate": 100.0,
             "n_examples": 0,
         }
     correct = [is_correct(r.get("prediction", ""), r["answer"]) for r in rows]
@@ -133,13 +88,17 @@ def summarize(rows: list[dict]) -> dict[str, float]:
     abs_err_pct = [abs(t - y) / t * 100.0 for t, y in zip(targets, token_lengths)]
     soft_violations = [y > t + 500.0 for t, y in zip(targets, token_lengths)]
     strict_violations = [y > t for t, y in zip(targets, token_lengths)]
+    extreme_underuse = [y < min(128.0, 0.25 * t) for t, y in zip(targets, token_lengths)]
     return {
         "accuracy": sum(correct) / n * 100.0,
+        "strict_budget_accuracy": sum(c and not v for c, v in zip(correct, strict_violations)) / n * 100.0,
+        "soft_budget_accuracy": sum(c and not v for c, v in zip(correct, soft_violations)) / n * 100.0,
         "mean_generated_tokens": sum(token_lengths) / n,
         "mean_abs_length_error_pct": sum(abs_err_pct) / n,
         "rmse_length_error_pct": math.sqrt(sum(x * x for x in abs_err_pct) / n),
         "soft_violation_rate": sum(soft_violations) / n * 100.0,
         "strict_violation_rate": sum(strict_violations) / n * 100.0,
+        "extreme_underuse_rate": sum(extreme_underuse) / n * 100.0,
         "n_examples": n,
     }
 
@@ -149,14 +108,12 @@ def main() -> None:
     parser.add_argument("--input-dir", type=Path, default=Path("outputs"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
     parser.add_argument("--reference", type=Path, default=Path("scoring/reference.json"))
-    parser.add_argument("--data", type=Path, default=Path("data/aime2025_eval.jsonl"))
-    parser.add_argument("--train-scores", type=Path, default=Path("scoring/scores_train.json"))
+    parser.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     args = parser.parse_args()
 
     valid_experiments = load_reference_experiments(args.reference)
-    train_methods = load_train_methods(args.train_scores)
     rows = [row for path in sorted(args.input_dir.glob("*.jsonl")) for row in read_jsonl(path)]
-    memberships = split_memberships(rows, load_dataset_ids(args.data))
+    split_ids = load_split_ids(args.split)
 
     by_exp_method: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for row in rows:
@@ -164,23 +121,16 @@ def main() -> None:
         method = str(row["model_name"])
         if valid_experiments is not None and exp not in valid_experiments:
             continue
-        if train_methods is not None and method not in train_methods.get(exp, set()):
-            continue
-        if not belongs_to_slice(row, memberships):
+        if not belongs_to_slice(row, split_ids):
             continue
         by_exp_method[(exp, method)].append(row)
-
-    if train_methods is not None:
-        for exp, methods in train_methods.items():
-            for method in methods:
-                by_exp_method.setdefault((exp, method), [])
 
     scores: dict = {
         "_metadata": {
             "slice": SLICE,
-            "split_seed": SPLIT_SEED,
-            "split_rule": "Per dataset and target-token budget, sort example IDs by SHA-256(seed:dataset:id) and use the second half.",
-            "method_source": str(args.train_scores) if train_methods is not None else "outputs",
+            "split_manifest": str(args.split),
+            "split_rule": "Held-out slice defined by eval/test/split_ids.json and scored from submitted output artifacts.",
+            "method_source": "outputs",
         },
         "experiments": {},
     }

@@ -5,17 +5,56 @@
       "weight": 0.45,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "mean_generated_tokens": {"higher_is_better": false, "coefficient": -0.1},
-        "mean_abs_length_error_pct": {"higher_is_better": false, "coefficient": -0.5},
-        "rmse_length_error_pct": {"higher_is_better": false, "coefficient": -0.2},
-        "soft_violation_rate": {"higher_is_better": false, "coefficient": -0.4},
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of AIME2025 problems answered correctly, regardless of generated length."
+        },
+        "strict_budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Percent of examples that are both correct and no longer than the requested maximum token budget."
+        },
+        "soft_budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percent of examples that are correct while staying within the paper's soft 500-token overrun tolerance."
+        },
+        "mean_generated_tokens": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Average number of generated tokens, used as a machine-independent compute-cost proxy."
+        },
+        "mean_abs_length_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean absolute percent distance between generated length and requested budget."
+        },
+        "rmse_length_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Root mean squared percent length error, emphasizing large length-control failures."
+        },
+        "soft_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Percent of generations more than 500 tokens above the requested maximum budget."
+        },
         "strict_violation_rate": {
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Percent of generations whose token count exceeds the requested maximum budget; this catches methods that preserve accuracy by routinely overshooting the cap."
         },
-        "n_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "extreme_underuse_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Percent of generations using fewer than 128 tokens or one quarter of the requested budget, catching answer-only collapse that trivially satisfies a maximum cap."
+        },
+        "n_examples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of scored examples, reported for auditability and not used for ranking."
+        }
       },
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "soft_violation_rate": 2.3, "n_examples": 30},
@@ -28,17 +67,56 @@
       "weight": 0.55,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "mean_generated_tokens": {"higher_is_better": false, "coefficient": -0.1},
-        "mean_abs_length_error_pct": {"higher_is_better": false, "coefficient": -0.5},
-        "rmse_length_error_pct": {"higher_is_better": false, "coefficient": -0.2},
-        "soft_violation_rate": {"higher_is_better": false, "coefficient": -0.4},
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of AIME2025 problems answered correctly, regardless of generated length."
+        },
+        "strict_budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Percent of examples that are both correct and no longer than the requested maximum token budget."
+        },
+        "soft_budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percent of examples that are correct while staying within the paper's soft 500-token overrun tolerance."
+        },
+        "mean_generated_tokens": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Average number of generated tokens, used as a machine-independent compute-cost proxy."
+        },
+        "mean_abs_length_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean absolute percent distance between generated length and requested budget."
+        },
+        "rmse_length_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Root mean squared percent length error, emphasizing large length-control failures."
+        },
+        "soft_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Percent of generations more than 500 tokens above the requested maximum budget."
+        },
         "strict_violation_rate": {
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Percent of generations whose token count exceeds the requested maximum budget; this catches methods that preserve accuracy by routinely overshooting the cap."
         },
-        "n_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "extreme_underuse_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Percent of generations using fewer than 128 tokens or one quarter of the requested budget, catching answer-only collapse that trivially satisfies a maximum cap."
+        },
+        "n_examples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of scored examples, reported for auditability and not used for ranking."
+        }
       },
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "soft_violation_rate": 2.3, "n_examples": 30},

@@ -13,5 +13,4 @@ mkdir -p scoring
 
 python3 eval/test/evaluate.py \
   --input-dir outputs \
-  --output scoring/scores_test.json \
-  --train-scores scoring/scores_train.json
+  --output scoring/scores_test.json
