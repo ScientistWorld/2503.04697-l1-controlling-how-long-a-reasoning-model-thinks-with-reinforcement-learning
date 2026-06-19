@@ -17,3 +17,8 @@
 ### [2026-06-19 04:02] - core_claim
 - Job `5f204a82-827` timed out after regenerating prompt-only and S1 artifacts but before writing L1-Max or L1-Exact outputs.
 - The next submission skips completed baselines and runs only the L1 method stage so the missing proposed-method artifacts can be produced within the one-hour job limit.
+
+### [2026-06-19 04:30] - core_claim
+- Job `f201ad17-669` successfully produced full L1-Max and L1-Exact artifacts for the 30-example AIME2025 benchmark and validation passed.
+- L1-Exact shows nonzero accuracy and much lower exact-length error than L1-Max, but the score file also exposed an incomplete S1 1024-budget artifact from the previous timeout.
+- The next submission reruns only S1 before promoting the milestone to `core_claim_plus`.

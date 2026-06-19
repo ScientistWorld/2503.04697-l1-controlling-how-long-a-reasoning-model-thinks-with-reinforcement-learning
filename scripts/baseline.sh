@@ -23,26 +23,32 @@ mkdir -p outputs
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-2048}"
+RUN_PROMPT_ONLY="${RUN_PROMPT_ONLY:-1}"
+RUN_S1="${RUN_S1:-1}"
 
-python3 baseline/run_prompt_only.py \
-  --model data/downloads/DeepScaleR-1.5B-Preview \
-  --model-name deepscaler_prompt_only \
-  --data data/aime2025_eval.jsonl \
-  --output outputs/deepscaler_prompt_only_aime2025.jsonl \
-  --budgets ${BUDGETS} \
-  --limit "${LIMIT}" \
-  --temperature 0.6 \
-  --seed 0 \
-  --max-new-tokens "${MAX_NEW_TOKENS}"
+if [ "${RUN_PROMPT_ONLY}" != "0" ]; then
+  python3 baseline/run_prompt_only.py \
+    --model data/downloads/DeepScaleR-1.5B-Preview \
+    --model-name deepscaler_prompt_only \
+    --data data/aime2025_eval.jsonl \
+    --output outputs/deepscaler_prompt_only_aime2025.jsonl \
+    --budgets ${BUDGETS} \
+    --limit "${LIMIT}" \
+    --temperature 0.6 \
+    --seed 0 \
+    --max-new-tokens "${MAX_NEW_TOKENS}"
+fi
 
-python3 baseline/run_s1_budget.py \
-  --model data/downloads/DeepScaleR-1.5B-Preview \
-  --model-name s1_budget \
-  --data data/aime2025_eval.jsonl \
-  --output outputs/s1_budget_aime2025.jsonl \
-  --budgets ${BUDGETS} \
-  --limit "${LIMIT}" \
-  --temperature 0.6 \
-  --seed 0
+if [ "${RUN_S1}" != "0" ]; then
+  python3 baseline/run_s1_budget.py \
+    --model data/downloads/DeepScaleR-1.5B-Preview \
+    --model-name s1_budget \
+    --data data/aime2025_eval.jsonl \
+    --output outputs/s1_budget_aime2025.jsonl \
+    --budgets ${BUDGETS} \
+    --limit "${LIMIT}" \
+    --temperature 0.6 \
+    --seed 0
+fi
 
 bash scripts/evaluate.sh

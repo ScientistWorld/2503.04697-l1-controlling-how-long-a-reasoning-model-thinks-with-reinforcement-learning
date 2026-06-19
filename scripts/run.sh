@@ -18,6 +18,6 @@ python3 data/prepare_aime2025.py
 
 mkdir -p outputs
 
-LIMIT=30 BUDGETS="512 1024" MAX_NEW_TOKENS=2048 bash scripts/method.sh
+RUN_PROMPT_ONLY=0 RUN_S1=1 LIMIT=30 BUDGETS="512 1024" bash scripts/baseline.sh
 
 python3 validate.py --compare

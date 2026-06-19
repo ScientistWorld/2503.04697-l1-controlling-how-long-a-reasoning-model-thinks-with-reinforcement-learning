@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Previous job timed out after regenerating baselines. Run only the L1-Max and L1-Exact method stage on the 30-example AIME2025 benchmark, then evaluate all existing outputs."
+notes: "L1-Exact expansion succeeded, but S1 was left incomplete by the previous timeout. Rerun only the S1 baseline for full 30-example coverage and evaluate all outputs."
