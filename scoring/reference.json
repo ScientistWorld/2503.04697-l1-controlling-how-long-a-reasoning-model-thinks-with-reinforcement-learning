@@ -13,8 +13,9 @@
         "n_examples": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
-        "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
+        "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "soft_violation_rate": 2.3, "n_examples": 30},
+        "l1_exact": {"type": "proposed", "accuracy": 9.2, "mean_generated_tokens": 880, "n_examples": 30},
+        "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
         "s1_budget": {"type": "baseline"}
       }
     },
@@ -31,8 +32,9 @@
         "n_examples": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "mean_abs_length_error_pct": 3.01, "rmse_length_error_pct": 18.44, "soft_violation_rate": 2.3, "n_examples": 30},
-        "deepscaler_prompt_only": {"type": "baseline", "accuracy": 21.7, "mean_generated_tokens": 6072, "mean_abs_length_error_pct": 493.0, "rmse_length_error_pct": 493.0, "soft_violation_rate": 100.0, "n_examples": 30},
+        "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "soft_violation_rate": 2.3, "n_examples": 30},
+        "l1_exact": {"type": "proposed", "accuracy": 12.3, "n_examples": 30},
+        "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 6072, "mean_abs_length_error_pct": 493.0, "rmse_length_error_pct": 493.0, "soft_violation_rate": 100.0, "n_examples": 30},
         "s1_budget": {"type": "baseline"}
       }
     }

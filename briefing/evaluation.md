@@ -2,7 +2,7 @@
 
 ## Metrics
 
-The primary benefit metric is answer accuracy: the percent of examples whose final extracted answer matches the ground truth. The key constraint metrics are mean generated tokens, mean absolute percentage length error, RMSE percentage length error, and soft violation rate, where a soft violation means the generated length differs from the requested budget by more than 500 tokens.
+The primary benefit metric is answer accuracy: the percent of examples whose final extracted answer matches the ground truth. The key constraint metrics are mean generated tokens, mean absolute percentage length error, RMSE percentage length error, and soft violation rate. For maximum-budget runs, the evaluator treats a soft violation as generating more than 500 tokens over the requested maximum.
 
 ## Baselines and Targets
 

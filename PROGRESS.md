@@ -17,6 +17,7 @@
 - Job `294e988a-4ad` completed the first S1 budget-forcing run, but inspection showed the forced-answer phase re-opened a new chat turn and caused the model to start a fresh `<think>` block.
 - Job `b81b7134-850` reran S1 with token-level continuation and recovered nonzero accuracy, but examples showed the final-answer cue was still inside an unclosed `<think>` span, so the model often kept reasoning instead of answering.
 - Job `c5e0edce-d41` reran S1 after closing the reasoning block before the final-answer cue; validation passed and the artifact now reflects the intended budget-forcing intervention.
+- The released `l3lab/L1-Qwen-1.5B-Exact` checkpoint was verified and downloaded for the next expansion job. `scripts/method.sh` now runs both L1-Max and L1-Exact so the next job can attempt `core_claim_plus`.
 
 ## Results
 
@@ -35,7 +36,8 @@
 
 ## Remaining
 
-- Add L1-Exact and additional budgets to pursue `core_claim_plus`.
+- Run the submitted L1-Exact expansion job and inspect whether it supports `core_claim_plus`.
+- Add additional budgets or other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
 - Add other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
 - Full LCPO retraining remains future work; this gym currently evaluates the released L1-Max checkpoint with the official training code included for auditability.
 

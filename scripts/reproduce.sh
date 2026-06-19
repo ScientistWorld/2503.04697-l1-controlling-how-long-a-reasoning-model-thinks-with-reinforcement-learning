@@ -20,6 +20,8 @@ set -u
 cd /home/user
 
 python3 data/prepare_aime2025.py
+rm -rf outputs
+mkdir -p outputs
 LIMIT=30 BUDGETS="512 1024" MAX_NEW_TOKENS=4096 bash scripts/baseline.sh
 LIMIT=30 BUDGETS="512 1024" MAX_NEW_TOKENS=4096 bash scripts/method.sh
 bash scripts/evaluate.sh
