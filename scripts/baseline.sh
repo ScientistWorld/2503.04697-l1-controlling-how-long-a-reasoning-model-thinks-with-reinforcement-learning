@@ -35,4 +35,14 @@ python3 baseline/run_prompt_only.py \
   --seed 0 \
   --max-new-tokens "${MAX_NEW_TOKENS}"
 
+python3 baseline/run_s1_budget.py \
+  --model data/downloads/DeepScaleR-1.5B-Preview \
+  --model-name s1_budget \
+  --data data/aime2025_eval.jsonl \
+  --output outputs/s1_budget_aime2025.jsonl \
+  --budgets ${BUDGETS} \
+  --limit "${LIMIT}" \
+  --temperature 0.6 \
+  --seed 0
+
 bash scripts/evaluate.sh

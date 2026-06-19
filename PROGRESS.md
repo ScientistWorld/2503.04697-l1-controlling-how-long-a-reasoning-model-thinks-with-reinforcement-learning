@@ -8,6 +8,7 @@
 - A prompt-only baseline wrapper is available in `baseline/run_prompt_only.py`.
 - AIME2025 evaluation data has been prepared in `data/aime2025_eval.jsonl`.
 - The evaluator in `eval/score_length_control.py` reads method artifacts only and writes `scoring/scores.json`.
+- An S1-style budget-forcing baseline has been added in `baseline/run_s1_budget.py` and is wired into the baseline script.
 - `python validate.py --compare` passes after the successful smoke run.
 - Continuation audit on 2026-06-18 found no existing `scoring/scores.json` or job outputs; subsequent fixes produced a successful smoke run.
 - Job `6a333a61-d62` successfully ran released L1-Max and prompt-only DeepScaleR on AIME2025 smoke examples at 512 and 1024 token budgets.
@@ -27,6 +28,8 @@
 ## Remaining
 
 - Add L1-Exact and additional budgets after the minimum claim.
+- Run and inspect the newly added S1 budget-forcing baseline on the full 30-example AIME2025 benchmark.
+- If S1 results confirm the expected gap, update `MILESTONES.md` to `core_claim_plus`.
 - Add other paper datasets such as MATH, AMC, and Olympiad-Bench if more coverage is required.
 
 ## Issues
@@ -60,3 +63,4 @@
 
 - The first successful smoke job evaluates 2 AIME2025 examples per budget instead of the paper's full benchmark. This is a scale reduction for container and pipeline validation only.
 - The benchmark initially uses the paper authors' released L1-Max checkpoint rather than running the full 700-step/120-step LCPO training sequence. The LCPO reward and GRPO training code from the official implementation is included in `method/l1`; full retraining remains future work after the evaluation pipeline is proven.
+- The S1 baseline is implemented from the paper's described budget-forcing procedure using the same accessible DeepScaleR checkpoint. Exact AIME2025 S1 table values are not reported in the paper markdown, so the S1 row will be interpreted as a reproduced comparison rather than an exact table match.
