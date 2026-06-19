@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Validation passes; LCPO/L1 reproduction is packaged with AIME2025 512/1024 evaluations, prompt-only and S1 baselines, and reusable scoring."
+notes: "Final verification passed; docs were made method-safe and scores now include all target budget metrics."

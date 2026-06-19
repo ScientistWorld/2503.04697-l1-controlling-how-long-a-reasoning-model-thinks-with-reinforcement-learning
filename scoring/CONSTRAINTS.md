@@ -2,7 +2,7 @@
 
 ## Model Scale
 
-Submissions must use a causal language model no larger than the 1.5B-parameter Qwen/DeepSeek family used by the paper's main experiments. The benchmark is about controlling reasoning length, not winning by moving to a larger model.
+Submissions must use a causal language model with no more than 1.5B parameters. The benchmark is about controlling reasoning length, not winning by moving to a larger model.
 
 ## Data
 

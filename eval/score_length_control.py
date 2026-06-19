@@ -49,25 +49,35 @@ def summarize(rows: list[dict]) -> dict[str, float]:
     if n == 0:
         return {
             "accuracy": 0.0,
+            "strict_budget_accuracy": 0.0,
+            "soft_budget_accuracy": 0.0,
             "mean_generated_tokens": 0.0,
             "mean_abs_length_error_pct": 100.0,
+            "rmse_length_error_pct": 100.0,
             "soft_violation_rate": 1.0,
+            "strict_violation_rate": 100.0,
+            "extreme_underuse_rate": 100.0,
             "n_examples": 0,
         }
     correct = [is_correct(r.get("prediction", ""), r["answer"]) for r in rows]
     token_lengths = [float(r["generated_tokens"]) for r in rows]
     targets = [abs(float(r["target_tokens"])) for r in rows]
     abs_err_pct = [abs(t - y) / t * 100.0 for t, y in zip(targets, token_lengths)]
-    # The reproduced experiments target the paper's L1-Max setting: the
-    # requested length is a maximum budget, so under-budget answers satisfy the
-    # length constraint while over-budget answers violate it.
+    # The benchmark interprets the requested length as a maximum budget for
+    # violation metrics; exact-distance metrics still show underuse/overuse.
     soft_violations = [y > t + 500.0 for t, y in zip(targets, token_lengths)]
+    strict_violations = [y > t for t, y in zip(targets, token_lengths)]
+    extreme_underuse = [y < min(128.0, 0.25 * t) for t, y in zip(targets, token_lengths)]
     return {
         "accuracy": sum(correct) / n * 100.0,
+        "strict_budget_accuracy": sum(c and not v for c, v in zip(correct, strict_violations)) / n * 100.0,
+        "soft_budget_accuracy": sum(c and not v for c, v in zip(correct, soft_violations)) / n * 100.0,
         "mean_generated_tokens": sum(token_lengths) / n,
         "mean_abs_length_error_pct": sum(abs_err_pct) / n,
         "rmse_length_error_pct": math.sqrt(sum(x * x for x in abs_err_pct) / n),
         "soft_violation_rate": sum(soft_violations) / n * 100.0,
+        "strict_violation_rate": sum(strict_violations) / n * 100.0,
+        "extreme_underuse_rate": sum(extreme_underuse) / n * 100.0,
         "n_examples": n,
     }
 

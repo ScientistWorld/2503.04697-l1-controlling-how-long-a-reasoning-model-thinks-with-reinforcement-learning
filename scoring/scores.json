@@ -4,35 +4,51 @@
       "results": {
         "deepscaler_prompt_only": {
           "accuracy": 20.0,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 280.7161458333333,
           "mean_generated_tokens": 3898.5333333333333,
           "n_examples": 30,
           "rmse_length_error_pct": 285.37103849767334,
-          "soft_violation_rate": 100.0
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 100.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
         },
         "l1_exact": {
           "accuracy": 6.666666666666667,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 21.419270833333332,
           "mean_generated_tokens": 911.9333333333333,
           "n_examples": 30,
           "rmse_length_error_pct": 27.270397799641945,
-          "soft_violation_rate": 3.3333333333333335
+          "soft_budget_accuracy": 6.666666666666667,
+          "soft_violation_rate": 3.3333333333333335,
+          "strict_budget_accuracy": 3.3333333333333335,
+          "strict_violation_rate": 23.333333333333332
         },
         "l1_max": {
           "accuracy": 6.666666666666667,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 40.748697916666664,
           "mean_generated_tokens": 606.7333333333333,
           "n_examples": 30,
           "rmse_length_error_pct": 45.43579865164643,
-          "soft_violation_rate": 0.0
+          "soft_budget_accuracy": 6.666666666666667,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 6.666666666666667,
+          "strict_violation_rate": 0.0
         },
         "s1_budget": {
           "accuracy": 3.3333333333333335,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 5.76171875,
           "mean_generated_tokens": 1083.0,
           "n_examples": 30,
           "rmse_length_error_pct": 5.94763175785272,
-          "soft_violation_rate": 0.0
+          "soft_budget_accuracy": 3.3333333333333335,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
         }
       }
     },
@@ -40,27 +56,39 @@
       "results": {
         "deepscaler_prompt_only": {
           "accuracy": 16.666666666666664,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 687.7473958333334,
           "mean_generated_tokens": 4033.266666666667,
           "n_examples": 30,
           "rmse_length_error_pct": 688.8081242104748,
-          "soft_violation_rate": 100.0
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 100.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
         },
         "l1_max": {
           "accuracy": 3.3333333333333335,
+          "extreme_underuse_rate": 20.0,
           "mean_abs_length_error_pct": 54.537760416666664,
           "mean_generated_tokens": 233.03333333333333,
           "n_examples": 30,
           "rmse_length_error_pct": 57.65102069852173,
-          "soft_violation_rate": 0.0
+          "soft_budget_accuracy": 3.3333333333333335,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 3.3333333333333335,
+          "strict_violation_rate": 3.3333333333333335
         },
         "s1_budget": {
           "accuracy": 0.0,
+          "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 12.5,
           "mean_generated_tokens": 576.0,
           "n_examples": 30,
           "rmse_length_error_pct": 12.5,
-          "soft_violation_rate": 0.0
+          "soft_budget_accuracy": 0.0,
+          "soft_violation_rate": 0.0,
+          "strict_budget_accuracy": 0.0,
+          "strict_violation_rate": 100.0
         }
       }
     }

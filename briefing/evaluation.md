@@ -6,7 +6,7 @@ The primary benefit metric is answer accuracy: the percent of examples whose fin
 
 ## Baselines and Targets
 
-The paper compares length-controlled models against unmodified reasoning models prompted with length instructions and against S1-style budget forcing. The minimum benchmark here compares a released length-controlled checkpoint to an unmodified DeepScaleR reasoning checkpoint under the same prompts and decoding settings.
+The benchmark compares submitted length-controlled systems against two reference behaviors: an instruction-only system that receives the same budget request, and a hard-budget system that forces an answer after the budget is exhausted. These baselines check whether improvements come from genuine budget-aware reasoning rather than simply generating longer outputs or truncating mid-solution.
 
 ## Evaluation Protocol
 
