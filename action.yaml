@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU-only scoring run: execute evaluate_train.sh and evaluate_test.sh over existing outputs artifacts."
+notes: "CPU-only scoring rerun after split rebalance to avoid all-zero held-out budget-aware accuracy saturation."
