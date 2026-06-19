@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Core claim reproduced and packaged: released L1-Max runs on AIME2025 with nonzero accuracy under 512/1024 max-token budgets, prompt-only violates every short budget, and S1 budget-forcing is implemented and scored."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
