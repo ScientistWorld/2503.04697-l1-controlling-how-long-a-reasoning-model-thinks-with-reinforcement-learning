@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: core_claim_plus
-notes: "Final verification passed; docs were made method-safe and scores now include all target budget metrics."
+notes: "Verify the fixed canonical run.sh path: regenerate baseline and L1 artifacts, score main/train/test metrics, and validate the core_claim_plus reproduction."
