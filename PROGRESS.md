@@ -16,6 +16,7 @@
 - Continuation audit on 2026-06-19 verified that `method/l1` contains the paper's LCPO/GRPO reward and training computation, that evaluation does not import from `method/`, and that existing scores are generated from JSONL artifacts rather than copied paper values.
 - Job `294e988a-4ad` completed the first S1 budget-forcing run, but inspection showed the forced-answer phase re-opened a new chat turn and caused the model to start a fresh `<think>` block.
 - Job `b81b7134-850` reran S1 with token-level continuation and recovered nonzero accuracy, but examples showed the final-answer cue was still inside an unclosed `<think>` span, so the model often kept reasoning instead of answering.
+- Job `c5e0edce-d41` reran S1 after closing the reasoning block before the final-answer cue; validation passed and the artifact now reflects the intended budget-forcing intervention.
 
 ## Results
 
@@ -27,13 +28,16 @@
   - 512 budget: L1-Max accuracy 3.33%, mean 233 generated tokens, over-budget violation 0.0%; prompt-only accuracy 16.67%, mean 4033 generated tokens, over-budget violation 100.0%.
   - 1024 budget: L1-Max accuracy 6.67%, mean 607 generated tokens, over-budget violation 0.0%; prompt-only accuracy 20.0%, mean 3899 generated tokens, over-budget violation 100.0%.
 - These full scores establish `core_claim`: L1-Max produces useful nonzero math accuracy while obeying short max-token budgets, whereas prompt-only control fails the budget constraint on every example.
+- Final S1 budget-forcing baseline scores:
+  - 512 budget: S1 accuracy 0.0%, mean 576 generated tokens, over-budget violation 0.0%.
+  - 1024 budget: S1 accuracy 3.33%, mean 1083 generated tokens, over-budget violation 0.0%.
+- The S1 comparison gives an additional baseline but does not support claiming `core_claim_plus`: L1-Max beats S1 at 1024 tokens and ties or trails depending on the S1 cue variant at 512 tokens, while both obey the hard budget.
 
 ## Remaining
 
-- Add L1-Exact and additional budgets after the minimum claim.
-- Run and inspect the newly added S1 budget-forcing baseline on the full 30-example AIME2025 benchmark.
-- If S1 results confirm the expected gap, update `MILESTONES.md` to `core_claim_plus`.
-- Add other paper datasets such as MATH, AMC, and Olympiad-Bench if more coverage is required.
+- Add L1-Exact and additional budgets to pursue `core_claim_plus`.
+- Add other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
+- Full LCPO retraining remains future work; this gym currently evaluates the released L1-Max checkpoint with the official training code included for auditability.
 
 ## Issues
 
@@ -47,6 +51,7 @@
 - Continuation audit found the newly added S1 baseline code but no completed `outputs/s1_budget_aime2025.jsonl` artifact yet, so the next submitted job is reserved for that comparison.
 - Job `294e988a-4ad` produced valid JSONL and passed validation, but S1 accuracy was 0.0% because the baseline implementation inserted the final-answer request through a fresh chat template. `baseline/run_s1_budget.py` now appends `Final Answer:` directly to the generated token sequence, preserving the truncated reasoning context.
 - Job `b81b7134-850` improved S1 to 3.33% accuracy at both 512 and 1024 budgets while preserving exact budget lengths. A further S1 fix now closes an open reasoning block before the final-answer cue, matching the intended budget-forcing intervention more closely for DeepScaleR/Qwen-style outputs.
+- Job `c5e0edce-d41` completed successfully after that fix. The final S1 result is lower than the paper's plotted S1 curve, likely because this reproduction uses the accessible DeepScaleR checkpoint, greedy forced-answer decoding, and a 30-problem AIME2025 subset rather than the exact evaluation stack used for Figure 2.
 
 ## Deviations from Paper
 
@@ -70,3 +75,4 @@
 - The first successful smoke job evaluates 2 AIME2025 examples per budget instead of the paper's full benchmark. This is a scale reduction for container and pipeline validation only.
 - The benchmark initially uses the paper authors' released L1-Max checkpoint rather than running the full 700-step/120-step LCPO training sequence. The LCPO reward and GRPO training code from the official implementation is included in `method/l1`; full retraining remains future work after the evaluation pipeline is proven.
 - The S1 baseline is implemented from the paper's described budget-forcing procedure using the same accessible DeepScaleR checkpoint. Exact AIME2025 S1 table values are not reported in the paper markdown, so the S1 row will be interpreted as a reproduced comparison rather than an exact table match.
+- The final S1 intervention closes an open Qwen-style `<think>` block before inserting `Final Answer:`. This is a formatting adaptation of the paper's "insert Final Answer" intervention so the local model actually exits reasoning mode.

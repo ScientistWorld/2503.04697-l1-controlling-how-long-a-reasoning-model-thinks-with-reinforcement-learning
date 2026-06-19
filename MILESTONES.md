@@ -27,3 +27,7 @@
 ### [2026-06-19 02:19] - core_claim
 - S1 rerun completed with nonzero accuracy and passing validation.
 - Inspection showed the final cue still appeared inside an open reasoning block, so the S1 intervention now closes `</think>` before requesting the final answer.
+
+### [2026-06-19 02:49] - core_claim
+- Final S1 budget-forcing run completed and validation passed.
+- The environment remains at `core_claim`: L1-Max demonstrates learned max-budget control with nonzero AIME2025 accuracy, while prompt-only control fails the budget constraint.
