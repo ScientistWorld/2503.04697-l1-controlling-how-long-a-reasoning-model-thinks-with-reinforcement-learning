@@ -7,7 +7,7 @@
 set -e
 set -u
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 mkdir -p scoring
 

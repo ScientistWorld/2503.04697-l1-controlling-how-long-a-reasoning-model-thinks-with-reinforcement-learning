@@ -1,6 +1,2 @@
-# Train/test evaluation split completed.
 action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Validation passed. Manifest 15/15 AIME split; 70 train and 70 test metric values; 512 l1_exact excluded as unsupported by reference; 1024 train primary accuracy differentiates methods."
+notes: "Verified public fetches and made shell entry points repo-root portable."

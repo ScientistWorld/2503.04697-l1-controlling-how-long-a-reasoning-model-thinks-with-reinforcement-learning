@@ -8,7 +8,7 @@
 # Assumes:
 #   - Container is built (environment/container.sif)
 #   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
+#   - Working directory is the repository root
 #
 # This is the "gold standard" reproduction — 
 # You do not need to run this, but keep this in good shape
@@ -17,7 +17,7 @@
 set -e
 set -u
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python3 data/prepare_aime2025.py
 rm -rf outputs
