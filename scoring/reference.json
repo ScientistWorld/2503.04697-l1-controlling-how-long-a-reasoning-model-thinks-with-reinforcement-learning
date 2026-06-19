@@ -58,6 +58,7 @@
       },
       "results": {
         "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "soft_violation_rate": 2.3, "n_examples": 30},
+        "l1_exact": {"type": "proposed", "accuracy": 3.3333333333333335, "n_examples": 30},
         "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
         "s1_budget": {"type": "baseline"}
       }
