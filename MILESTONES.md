@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -22,4 +22,10 @@
 - Released L1-Max and prompt-only DeepScaleR both generated outputs for AIME2025 at 512 and 1024 token budgets, and `scripts/evaluate.sh` wrote `scoring/scores.json`.
 - Validation passed with import separation checks. The smoke result shows L1-Max respecting max-token budgets, but the sample is too small and accuracy too noisy to claim `core_claim`.
 
+### [2026-06-19 01:16] - core_claim
+- Job `e7f91af2-0b5` completed the full 30-example AIME2025 reproduction at 512 and 1024 token budgets.
+- L1-Max achieved nonzero AIME accuracy while keeping a 0.0% over-budget violation rate at both budgets.
+- Prompt-only DeepScaleR achieved higher raw accuracy but violated the requested budget on 100.0% of examples, demonstrating the paper's core claim that LCPO-trained L1-Max provides useful reasoning under controlled token budgets.
+
 ## Stop Justification
+- Stopped at `core_claim` because the central L1-Max length-control claim is reproduced on the full AIME2025 benchmark slice in this gym. Remaining extensions are L1-Exact, other datasets, and additional token budgets.

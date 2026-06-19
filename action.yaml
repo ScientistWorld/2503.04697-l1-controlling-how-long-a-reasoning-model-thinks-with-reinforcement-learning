@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Full AIME2025 512/1024-budget run after smoke success: evaluate prompt-only DeepScaleR and released L1-Max on 30 examples with a 4096-token generation cap, then write scores.json."
+action: done
+milestone: core_claim
+notes: "Reproduced the core L1-Max claim on AIME2025: full 30-example 512/1024-budget evaluation shows nonzero accuracy with 0% over-budget violations, while prompt-only DeepScaleR violates the budget on every example. Environment is packaged and validated."
