@@ -13,4 +13,8 @@
 - First submitted job failed at startup with `python: command not found`.
 - Updated scripts to use `python3`; no method outputs or scores were produced yet.
 
+### [2026-06-19 00:32] - none
+- Second submitted job loaded model weights but failed before producing any generations due to a `BatchEncoding` input-format error in `model.generate`.
+- Fixed generation inputs and reduced the smoke retry scale; no milestone above `none` is claimed yet.
+
 ## Stop Justification

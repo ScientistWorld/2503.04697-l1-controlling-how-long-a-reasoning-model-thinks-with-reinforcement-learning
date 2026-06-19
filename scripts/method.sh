@@ -15,6 +15,7 @@ mkdir -p outputs
 
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-2048}"
 
 python3 method/run_length_control.py \
   --model data/downloads/L1-Qwen-1.5B-Max \
@@ -25,6 +26,7 @@ python3 method/run_length_control.py \
   --budgets ${BUDGETS} \
   --limit "${LIMIT}" \
   --temperature 0.6 \
-  --seed 0
+  --seed 0 \
+  --max-new-tokens "${MAX_NEW_TOKENS}"
 
 bash scripts/evaluate.sh

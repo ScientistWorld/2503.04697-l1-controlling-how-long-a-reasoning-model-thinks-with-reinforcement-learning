@@ -28,6 +28,8 @@
 - The first run uses released L1-Max weights rather than retraining LCPO from scratch. The official training implementation is included for auditability and future expansion.
 - Fixed a reproducibility issue in `scripts/download.sh`: the script now invokes the Hugging Face CLI through `uv tool run` instead of assuming an `hf` executable is already installed, and the size estimate now reflects both checkpoints.
 - Job `81c883bb-4e5` failed before running the method because the container provides `python3` but not `python`. All shell scripts now invoke `python3` explicitly.
+- Job `0dafe219-8a0` loaded the DeepScaleR checkpoint but failed at generation because `run_length_control.py` passed a tokenizer `BatchEncoding` as the positional input to `model.generate`. The wrapper now passes `input_ids` and `attention_mask` explicitly.
+- The next smoke retry uses 2 AIME2025 examples and a 1536-token generation cap to keep the test-node run bounded while still allowing length violations to appear.
 
 ## Deviations from Paper
 

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry smoke test after fixing scripts to call python3: run prompt-only DeepScaleR and released L1-Max on 4 AIME2025 examples at 512/1024 budgets, then write scores.json."
+notes: "Retry bounded smoke test after fixing model.generate inputs: run prompt-only DeepScaleR and released L1-Max on 2 AIME2025 examples at 512/1024 budgets, then write scores.json."

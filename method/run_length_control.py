@@ -97,10 +97,16 @@ def main() -> None:
                     add_generation_prompt=True,
                     return_tensors="pt",
                     tokenize=True,
-                ).to(model.device)
+                    return_dict=True,
+                )
+                if isinstance(encoded, torch.Tensor):
+                    model_inputs = {"input_ids": encoded.to(model.device)}
+                else:
+                    model_inputs = {key: value.to(model.device) for key, value in encoded.items()}
+                input_ids = model_inputs["input_ids"]
                 with torch.no_grad():
                     generated = model.generate(
-                        encoded,
+                        **model_inputs,
                         max_new_tokens=args.max_new_tokens,
                         do_sample=args.temperature > 0,
                         temperature=args.temperature if args.temperature > 0 else None,
@@ -108,7 +114,7 @@ def main() -> None:
                         pad_token_id=tokenizer.pad_token_id,
                         eos_token_id=tokenizer.eos_token_id,
                     )
-                new_tokens = generated[0, encoded.shape[-1] :]
+                new_tokens = generated[0, input_ids.shape[-1] :]
                 response = tokenizer.decode(new_tokens, skip_special_tokens=False)
                 record = {
                     "id": ex["id"],

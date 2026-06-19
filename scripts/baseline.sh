@@ -22,6 +22,7 @@ mkdir -p outputs
 
 LIMIT="${LIMIT:-8}"
 BUDGETS="${BUDGETS:-512 1024}"
+MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-2048}"
 
 python3 baseline/run_prompt_only.py \
   --model data/downloads/DeepScaleR-1.5B-Preview \
@@ -31,6 +32,7 @@ python3 baseline/run_prompt_only.py \
   --budgets ${BUDGETS} \
   --limit "${LIMIT}" \
   --temperature 0.6 \
-  --seed 0
+  --seed 0 \
+  --max-new-tokens "${MAX_NEW_TOKENS}"
 
 bash scripts/evaluate.sh
