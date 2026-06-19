@@ -134,7 +134,7 @@ Evaluation reads JSONL generation artifacts from `outputs/`. Each record contain
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
