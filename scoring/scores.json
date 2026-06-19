@@ -20,10 +20,10 @@
         },
         "s1_budget": {
           "accuracy": 3.3333333333333335,
-          "mean_abs_length_error_pct": 6.25,
-          "mean_generated_tokens": 1088.0,
+          "mean_abs_length_error_pct": 5.76171875,
+          "mean_generated_tokens": 1083.0,
           "n_examples": 30,
-          "rmse_length_error_pct": 6.25,
+          "rmse_length_error_pct": 5.94763175785272,
           "soft_violation_rate": 0.0
         }
       }
@@ -47,7 +47,7 @@
           "soft_violation_rate": 0.0
         },
         "s1_budget": {
-          "accuracy": 3.3333333333333335,
+          "accuracy": 0.0,
           "mean_abs_length_error_pct": 12.5,
           "mean_generated_tokens": 576.0,
           "n_examples": 30,
