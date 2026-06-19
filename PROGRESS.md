@@ -18,6 +18,7 @@
 - Job `b81b7134-850` reran S1 with token-level continuation and recovered nonzero accuracy, but examples showed the final-answer cue was still inside an unclosed `<think>` span, so the model often kept reasoning instead of answering.
 - Job `c5e0edce-d41` reran S1 after closing the reasoning block before the final-answer cue; validation passed and the artifact now reflects the intended budget-forcing intervention.
 - The released `l3lab/L1-Qwen-1.5B-Exact` checkpoint was verified and downloaded for the next expansion job. `scripts/method.sh` now runs both L1-Max and L1-Exact so the next job can attempt `core_claim_plus`.
+- Job `5f204a82-827` produced fresh prompt-only and S1 artifacts but timed out before producing L1-Max or L1-Exact outputs because it reran the long baseline stage first.
 
 ## Results
 
@@ -37,6 +38,7 @@
 ## Remaining
 
 - Run the submitted L1-Exact expansion job and inspect whether it supports `core_claim_plus`.
+- Rerun only the method stage so the job spends its GPU time on L1-Max and L1-Exact rather than regenerating completed baselines.
 - Add additional budgets or other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
 - Full LCPO retraining remains future work; this gym currently evaluates the released L1-Max checkpoint with the official training code included for auditability.
 
@@ -54,6 +56,7 @@
 - Job `b81b7134-850` improved S1 to 3.33% accuracy at both 512 and 1024 budgets while preserving exact budget lengths. A further S1 fix now closes an open reasoning block before the final-answer cue, matching the intended budget-forcing intervention more closely for DeepScaleR/Qwen-style outputs.
 - Job `c5e0edce-d41` completed successfully after that fix. The final S1 result is lower than the paper's plotted S1 curve, likely because this reproduction uses the accessible DeepScaleR checkpoint, greedy forced-answer decoding, and a 30-problem AIME2025 subset rather than the exact evaluation stack used for Figure 2.
 - Validation attempt 1 flagged the earlier S1 reference values as too far from reproduced scores. Those values were approximate Figure 2 curve readings rather than exact paper table numbers, so `scoring/reference.json` now lists S1 as a baseline method without paper metric values while retaining reproduced S1 scores in `scores.json`.
+- Job `5f204a82-827` was killed by the 3600-second scheduler timeout after completing baseline generation and loading the first L1 checkpoint. The next job preserves existing outputs and runs only `scripts/method.sh` with a 2048-token generation cap, which is still above both evaluated target budgets.
 
 ## Deviations from Paper
 
