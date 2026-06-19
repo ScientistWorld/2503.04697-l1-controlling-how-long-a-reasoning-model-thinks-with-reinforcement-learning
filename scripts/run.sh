@@ -16,10 +16,10 @@ cd /home/user
 
 python3 data/prepare_aime2025.py
 
-# Smoke run on a small AIME2025 slice at the paper's short-token budgets.
+# Full AIME2025 run at the paper's short-token budgets.
 # Full-scale paper training uses method/l1/main_ppo.py with LCPO/GRPO rewards;
 # this job evaluates released LCPO and baseline checkpoints without internet.
-LIMIT=2 BUDGETS="512 1024" MAX_NEW_TOKENS=1536 bash scripts/baseline.sh
-LIMIT=2 BUDGETS="512 1024" MAX_NEW_TOKENS=1536 bash scripts/method.sh
+LIMIT=30 BUDGETS="512 1024" MAX_NEW_TOKENS=4096 bash scripts/baseline.sh
+LIMIT=30 BUDGETS="512 1024" MAX_NEW_TOKENS=4096 bash scripts/method.sh
 
 python3 validate.py --compare

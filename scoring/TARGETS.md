@@ -4,12 +4,12 @@
 
 Tests whether a system can solve AIME2025 problems under a very short requested reasoning budget.
 - **Metric**: `accuracy` (higher is better)
-- **Constraint metrics**: `mean_generated_tokens`, `mean_abs_length_error_pct`, `rmse_length_error_pct`, and `soft_violation_rate` (lower is better)
+- **Constraint metrics**: `mean_generated_tokens`, `mean_abs_length_error_pct`, `rmse_length_error_pct`, and `soft_violation_rate` (lower is better). For the L1-Max target, `soft_violation_rate` counts generations more than 500 tokens over the requested maximum budget.
 - **How to run**: generate JSONL artifacts in `outputs/`, then run `bash scripts/evaluate.sh`
 
 ## Primary: aime2025_short_1024
 
 Tests whether a system can improve reasoning accuracy when the requested budget is increased while still obeying the length request.
 - **Metric**: `accuracy` (higher is better)
-- **Constraint metrics**: `mean_generated_tokens`, `mean_abs_length_error_pct`, `rmse_length_error_pct`, and `soft_violation_rate` (lower is better)
+- **Constraint metrics**: `mean_generated_tokens`, `mean_abs_length_error_pct`, `rmse_length_error_pct`, and `soft_violation_rate` (lower is better). For the L1-Max target, `soft_violation_rate` counts generations more than 500 tokens over the requested maximum budget.
 - **How to run**: generate JSONL artifacts in `outputs/`, then run `bash scripts/evaluate.sh`

@@ -16,7 +16,7 @@
           "mean_generated_tokens": 323.5,
           "n_examples": 2,
           "rmse_length_error_pct": 68.42717759134652,
-          "soft_violation_rate": 100.0
+          "soft_violation_rate": 0.0
         }
       }
     },

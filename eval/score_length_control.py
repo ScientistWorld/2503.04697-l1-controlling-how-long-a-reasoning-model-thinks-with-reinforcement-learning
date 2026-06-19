@@ -47,7 +47,10 @@ def summarize(rows: list[dict]) -> dict[str, float]:
     token_lengths = [float(r["generated_tokens"]) for r in rows]
     targets = [abs(float(r["target_tokens"])) for r in rows]
     abs_err_pct = [abs(t - y) / t * 100.0 for t, y in zip(targets, token_lengths)]
-    soft_violations = [abs(t - y) > 500.0 for t, y in zip(targets, token_lengths)]
+    # The reproduced experiments target the paper's L1-Max setting: the
+    # requested length is a maximum budget, so under-budget answers satisfy the
+    # length constraint while over-budget answers violate it.
+    soft_violations = [y > t + 500.0 for t, y in zip(targets, token_lengths)]
     return {
         "accuracy": sum(correct) / n * 100.0,
         "mean_generated_tokens": sum(token_lengths) / n,

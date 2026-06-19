@@ -8,18 +8,21 @@
 - A prompt-only baseline wrapper is available in `baseline/run_prompt_only.py`.
 - AIME2025 evaluation data has been prepared in `data/aime2025_eval.jsonl`.
 - The evaluator in `eval/score_length_control.py` reads method artifacts only and writes `scoring/scores.json`.
-- `python validate.py --reference-only` passes.
-- Continuation audit on 2026-06-18 found no existing `scoring/scores.json` or job outputs, so the milestone remains `none` pending a compute run.
+- `python validate.py --compare` passes after the successful smoke run.
+- Continuation audit on 2026-06-18 found no existing `scoring/scores.json` or job outputs; subsequent fixes produced a successful smoke run.
+- Job `6a333a61-d62` successfully ran released L1-Max and prompt-only DeepScaleR on AIME2025 smoke examples at 512 and 1024 token budgets.
 
 ## Results
 
-- No reproduced scores have been produced yet. The first submitted job will evaluate released L1-Max and the prompt-only DeepScaleR baseline on a small AIME2025 slice at 512 and 1024 token budgets.
+- Smoke scores from 2 AIME2025 examples per budget:
+  - 512 budget: L1-Max accuracy 0.0%, mean 281 generated tokens, over-budget violation 0.0%; prompt-only accuracy 0.0%, mean 1536 generated tokens, over-budget violation 100.0%.
+  - 1024 budget: L1-Max accuracy 0.0%, mean 323.5 generated tokens, over-budget violation 0.0%; prompt-only accuracy 50.0%, mean 1536 generated tokens, over-budget violation 100.0%.
+- These scores establish `method_runs`: the paper's released L1-Max checkpoint and the baseline both execute end to end, and the evaluation pipeline scores their artifacts. They do not yet establish `core_claim` because the sample is too small and L1-Max accuracy is 0/2.
 
 ## Remaining
 
-- Run the smoke job and inspect `scoring/scores.json`.
-- If the method executes successfully, update the milestone to `method_runs`.
-- If L1-Max shows better length adherence than prompt-only generation while retaining non-trivial accuracy, expand the run to more AIME2025 examples and claim `core_claim`.
+- Run the full 30-example AIME2025 reproduction at 512 and 1024 budgets.
+- If L1-Max continues to stay under budget and reaches non-trivial accuracy on the full AIME slice, update the milestone to `core_claim`.
 - Add L1-Exact and additional budgets after the minimum claim is established.
 
 ## Issues
@@ -29,7 +32,8 @@
 - Fixed a reproducibility issue in `scripts/download.sh`: the script now invokes the Hugging Face CLI through `uv tool run` instead of assuming an `hf` executable is already installed, and the size estimate now reflects both checkpoints.
 - Job `81c883bb-4e5` failed before running the method because the container provides `python3` but not `python`. All shell scripts now invoke `python3` explicitly.
 - Job `0dafe219-8a0` loaded the DeepScaleR checkpoint but failed at generation because `run_length_control.py` passed a tokenizer `BatchEncoding` as the positional input to `model.generate`. The wrapper now passes `input_ids` and `attention_mask` explicitly.
-- The next smoke retry uses 2 AIME2025 examples and a 1536-token generation cap to keep the test-node run bounded while still allowing length violations to appear.
+- Job `6a333a61-d62` succeeded. After inspection, the evaluator's `soft_violation_rate` was corrected for the L1-Max setting: it now counts generations more than 500 tokens over the requested maximum budget, instead of absolute distance from the budget.
+- The next run uses all 30 AIME2025 examples at 512 and 1024 budgets with a 4096-token generation cap.
 
 ## Deviations from Paper
 
@@ -50,5 +54,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- The first smoke job evaluates 4 AIME2025 examples instead of the paper's full benchmark. This is a scale reduction for container and pipeline validation only.
+- The first successful smoke job evaluates 2 AIME2025 examples per budget instead of the paper's full benchmark. This is a scale reduction for container and pipeline validation only.
 - The benchmark initially uses the paper authors' released L1-Max checkpoint rather than running the full 700-step/120-step LCPO training sequence. The LCPO reward and GRPO training code from the official implementation is included in `method/l1`; full retraining remains future work after the evaluation pipeline is proven.

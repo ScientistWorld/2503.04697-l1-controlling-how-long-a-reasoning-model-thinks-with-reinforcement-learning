@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 ### [2026-06-19 00:32] - none
 - Second submitted job loaded model weights but failed before producing any generations due to a `BatchEncoding` input-format error in `model.generate`.
 - Fixed generation inputs and reduced the smoke retry scale; no milestone above `none` is claimed yet.
+
+### [2026-06-19 00:45] - method_runs
+- Job `6a333a61-d62` completed successfully on one GPU.
+- Released L1-Max and prompt-only DeepScaleR both generated outputs for AIME2025 at 512 and 1024 token budgets, and `scripts/evaluate.sh` wrote `scoring/scores.json`.
+- Validation passed with import separation checks. The smoke result shows L1-Max respecting max-token budgets, but the sample is too small and accuracy too noisy to claim `core_claim`.
 
 ## Stop Justification
