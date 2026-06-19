@@ -1,0 +1,44 @@
+{
+  "experiments": {
+    "aime2025_short_1024": {
+      "results": {
+        "deepscaler_prompt_only": {
+          "accuracy": 50.0,
+          "mean_abs_length_error_pct": 50.0,
+          "mean_generated_tokens": 1536.0,
+          "n_examples": 2,
+          "rmse_length_error_pct": 50.0,
+          "soft_violation_rate": 100.0
+        },
+        "l1_max": {
+          "accuracy": 0.0,
+          "mean_abs_length_error_pct": 68.408203125,
+          "mean_generated_tokens": 323.5,
+          "n_examples": 2,
+          "rmse_length_error_pct": 68.42717759134652,
+          "soft_violation_rate": 100.0
+        }
+      }
+    },
+    "aime2025_short_512": {
+      "results": {
+        "deepscaler_prompt_only": {
+          "accuracy": 0.0,
+          "mean_abs_length_error_pct": 200.0,
+          "mean_generated_tokens": 1536.0,
+          "n_examples": 2,
+          "rmse_length_error_pct": 200.0,
+          "soft_violation_rate": 100.0
+        },
+        "l1_max": {
+          "accuracy": 0.0,
+          "mean_abs_length_error_pct": 45.1171875,
+          "mean_generated_tokens": 281.0,
+          "n_examples": 2,
+          "rmse_length_error_pct": 45.42432994526791,
+          "soft_violation_rate": 0.0
+        }
+      }
+    }
+  }
+}
