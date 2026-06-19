@@ -71,18 +71,6 @@
           "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 100.0
         },
-        "l1_exact": {
-          "accuracy": 6.666666666666667,
-          "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 25.247395833333332,
-          "mean_generated_tokens": 425.53333333333336,
-          "n_examples": 15,
-          "rmse_length_error_pct": 28.600535325951324,
-          "soft_budget_accuracy": 6.666666666666667,
-          "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 6.666666666666667,
-          "strict_violation_rate": 26.666666666666668
-        },
         "l1_max": {
           "accuracy": 0.0,
           "extreme_underuse_rate": 26.666666666666668,

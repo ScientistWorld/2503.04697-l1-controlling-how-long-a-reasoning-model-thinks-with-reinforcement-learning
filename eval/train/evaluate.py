@@ -14,6 +14,9 @@ from typing import Iterable
 
 SLICE = "train"
 DEFAULT_SPLIT = Path(__file__).with_name("split_ids.json")
+UNSUPPORTED_METHOD_EXPERIMENTS = {
+    ("aime2025_short_512", "l1_exact"),
+}
 
 
 def normalize_answer(text: str) -> str:
@@ -118,11 +121,14 @@ def main() -> None:
     by_exp_method: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for row in rows:
         exp = experiment_name(row)
+        method = str(row["model_name"])
         if valid_experiments is not None and exp not in valid_experiments:
+            continue
+        if (exp, method) in UNSUPPORTED_METHOD_EXPERIMENTS:
             continue
         if not belongs_to_slice(row, split_ids):
             continue
-        by_exp_method[(exp, str(row["model_name"]))].append(row)
+        by_exp_method[(exp, method)].append(row)
 
     scores: dict = {
         "_metadata": {

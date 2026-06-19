@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation passed. Manifest 15/15 AIME split; 80 train and 80 test metric values; 1024 train primary accuracy now differentiates methods; l1_max strict budget accuracy 512 train/test 0.0/6.7 and 1024 train/test 6.7/6.7."
+notes: "Validation passed. Manifest 15/15 AIME split; 70 train and 70 test metric values; 512 l1_exact excluded as unsupported by reference; 1024 train primary accuracy differentiates methods."
