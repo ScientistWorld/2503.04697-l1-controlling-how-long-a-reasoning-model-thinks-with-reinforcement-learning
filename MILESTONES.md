@@ -15,3 +15,7 @@
 ### [2026-06-19 00:55] - core_claim
 - Added an S1-style budget-forcing baseline to test the paper's main comparison against hand-engineered length control.
 - Submitted a follow-up job to generate S1 artifacts and re-score the existing benchmark outputs.
+
+### [2026-06-19 01:24] - core_claim
+- Continuation audit restored the milestone after checking that the implementation includes the paper's LCPO reward/training code and that evaluation reads generated artifacts independently.
+- Kept the follow-up S1 budget-forcing job queued to test an additional comparison beyond the minimum core claim.
