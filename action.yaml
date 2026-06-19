@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun the full 30-example AIME2025 length-control benchmark from scratch and add the released L1-Exact LCPO checkpoint alongside L1-Max, prompt-only, and S1 baselines."
+notes: "Continuation audit restored core_claim. Resubmit the full 30-example AIME2025 benchmark from scratch and add the released L1-Exact LCPO checkpoint alongside L1-Max, prompt-only, and S1 baselines."

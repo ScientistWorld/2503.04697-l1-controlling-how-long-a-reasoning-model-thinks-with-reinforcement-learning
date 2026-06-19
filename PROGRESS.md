@@ -38,7 +38,6 @@
 
 - Run the submitted L1-Exact expansion job and inspect whether it supports `core_claim_plus`.
 - Add additional budgets or other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
-- Add other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
 - Full LCPO retraining remains future work; this gym currently evaluates the released L1-Max checkpoint with the official training code included for auditability.
 
 ## Issues
