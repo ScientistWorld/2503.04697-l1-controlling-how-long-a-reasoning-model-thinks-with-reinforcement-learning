@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,3 +22,8 @@
 - Job `f201ad17-669` successfully produced full L1-Max and L1-Exact artifacts for the 30-example AIME2025 benchmark and validation passed.
 - L1-Exact shows nonzero accuracy and much lower exact-length error than L1-Max, but the score file also exposed an incomplete S1 1024-budget artifact from the previous timeout.
 - The next submission reruns only S1 before promoting the milestone to `core_claim_plus`.
+
+### [2026-06-19 04:52] - core_claim_plus
+- Job `c1ef88a8-4e9` reran S1 only and restored full 30-example coverage for both 512 and 1024 token budgets.
+- Final scores include L1-Max, L1-Exact, prompt-only DeepScaleR, and S1 budget forcing across both AIME2025 short-budget experiments.
+- L1-Exact provides an additional LCPO setting: it preserves nonzero accuracy while improving exact-length tracking relative to L1-Max.

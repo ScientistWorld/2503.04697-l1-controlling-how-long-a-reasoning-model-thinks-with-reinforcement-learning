@@ -20,6 +20,7 @@
 - The released `l3lab/L1-Qwen-1.5B-Exact` checkpoint was verified and downloaded for the next expansion job. `scripts/method.sh` now runs both L1-Max and L1-Exact so the next job can attempt `core_claim_plus`.
 - Job `5f204a82-827` produced fresh prompt-only and S1 artifacts but timed out before producing L1-Max or L1-Exact outputs because it reran the long baseline stage first.
 - Job `f201ad17-669` completed the method-only rerun: full 30-example L1-Max and L1-Exact artifacts now exist for both 512 and 1024 token budgets, and validation passed.
+- Job `c1ef88a8-4e9` reran S1 only and restored full 30-example S1 coverage at both budgets; final validation passed.
 
 ## Results
 
@@ -38,13 +39,10 @@
 - L1-Exact expansion scores from 30 examples per budget:
   - 512 budget: L1-Exact accuracy 3.33%, mean 423 generated tokens, mean absolute length error 22.49%, over-budget violation 0.0%.
   - 1024 budget: L1-Exact accuracy 6.67%, mean 912 generated tokens, mean absolute length error 21.42%, over-budget violation 3.33%.
-- L1-Exact improves exact-length tracking over L1-Max on both budgets while preserving nonzero accuracy, supporting an additional LCPO setting once the incomplete S1 artifact is repaired.
+- L1-Exact improves exact-length tracking over L1-Max on both budgets while preserving nonzero accuracy, supporting `core_claim_plus` as an additional LCPO setting beyond the initial L1-Max reproduction.
 
 ## Remaining
 
-- Run the submitted L1-Exact expansion job and inspect whether it supports `core_claim_plus`.
-- Rerun only the method stage so the job spends its GPU time on L1-Max and L1-Exact rather than regenerating completed baselines.
-- Rerun only the S1 baseline to replace the incomplete 1024-budget rows left by job `5f204a82-827`.
 - Add additional budgets or other paper datasets such as MATH, AMC, and Olympiad-Bench for broader coverage.
 - Full LCPO retraining remains future work; this gym currently evaluates the released L1-Max checkpoint with the official training code included for auditability.
 
@@ -64,6 +62,7 @@
 - Validation attempt 1 flagged the earlier S1 reference values as too far from reproduced scores. Those values were approximate Figure 2 curve readings rather than exact paper table numbers, so `scoring/reference.json` now lists S1 as a baseline method without paper metric values while retaining reproduced S1 scores in `scores.json`.
 - Job `5f204a82-827` was killed by the 3600-second scheduler timeout after completing baseline generation and loading the first L1 checkpoint. The next job preserves existing outputs and runs only `scripts/method.sh` with a 2048-token generation cap, which is still above both evaluated target budgets.
 - Job `f201ad17-669` succeeded, but because it evaluated all files in `outputs/`, it revealed that the S1 output from the previous timed-out job contains only 8 examples at the 1024-token budget. `scripts/baseline.sh` now supports `RUN_PROMPT_ONLY=0` so the next job can rerun only S1.
+- Job `c1ef88a8-4e9` resolved the incomplete S1 artifact and `python3 validate.py --compare` passed with all reproduced rows at 30 examples per budget.
 
 ## Deviations from Paper
 

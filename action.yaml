@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "L1-Exact expansion succeeded, but S1 was left incomplete by the previous timeout. Rerun only the S1 baseline for full 30-example coverage and evaluate all outputs."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core L1-Max claim and added L1-Exact as a second LCPO setting on AIME2025 short-budget experiments. Final scores and artifacts cover L1-Max, L1-Exact, prompt-only, and S1 with 30 examples at both 512 and 1024 budgets."
