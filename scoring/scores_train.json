@@ -8,39 +8,39 @@
     "aime2025_short_1024": {
       "results": {
         "deepscaler_prompt_only": {
-          "accuracy": 13.333333333333334,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 279.4010416666667,
-          "mean_generated_tokens": 3885.0666666666666,
+          "mean_abs_length_error_pct": 285.5078125,
+          "mean_generated_tokens": 3947.6,
           "n_examples": 15,
-          "rmse_length_error_pct": 285.21985770312364,
+          "rmse_length_error_pct": 290.6114931967202,
           "soft_budget_accuracy": 0.0,
           "soft_violation_rate": 100.0,
           "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 100.0
         },
         "l1_exact": {
-          "accuracy": 13.333333333333334,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 20.9375,
-          "mean_generated_tokens": 916.1333333333333,
+          "mean_abs_length_error_pct": 21.927083333333332,
+          "mean_generated_tokens": 906.0,
           "n_examples": 15,
-          "rmse_length_error_pct": 26.90214929703815,
-          "soft_budget_accuracy": 13.333333333333334,
+          "rmse_length_error_pct": 27.287353485408406,
+          "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 6.666666666666667,
+          "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 33.33333333333333
         },
         "l1_max": {
-          "accuracy": 13.333333333333334,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 47.864583333333336,
-          "mean_generated_tokens": 533.8666666666667,
+          "mean_abs_length_error_pct": 47.610677083333336,
+          "mean_generated_tokens": 536.4666666666667,
           "n_examples": 15,
-          "rmse_length_error_pct": 52.02236829068449,
-          "soft_budget_accuracy": 13.333333333333334,
+          "rmse_length_error_pct": 51.72145809524682,
+          "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 13.333333333333334,
+          "strict_budget_accuracy": 6.666666666666667,
           "strict_violation_rate": 0.0
         },
         "s1_budget": {
@@ -60,7 +60,7 @@
     "aime2025_short_512": {
       "results": {
         "deepscaler_prompt_only": {
-          "accuracy": 20.0,
+          "accuracy": 13.333333333333334,
           "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 693.5807291666666,
           "mean_generated_tokens": 4063.133333333333,
@@ -74,25 +74,25 @@
         "l1_exact": {
           "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 23.580729166666668,
-          "mean_generated_tokens": 414.06666666666666,
+          "mean_abs_length_error_pct": 24.466145833333332,
+          "mean_generated_tokens": 409.53333333333336,
           "n_examples": 15,
-          "rmse_length_error_pct": 27.604366277776712,
+          "rmse_length_error_pct": 27.95298780418633,
           "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 0.0,
           "strict_budget_accuracy": 6.666666666666667,
           "strict_violation_rate": 20.0
         },
         "l1_max": {
-          "accuracy": 6.666666666666667,
+          "accuracy": 0.0,
           "extreme_underuse_rate": 26.666666666666668,
-          "mean_abs_length_error_pct": 59.4140625,
-          "mean_generated_tokens": 207.8,
+          "mean_abs_length_error_pct": 59.908854166666664,
+          "mean_generated_tokens": 205.26666666666668,
           "n_examples": 15,
-          "rmse_length_error_pct": 61.30819656974192,
-          "soft_budget_accuracy": 6.666666666666667,
+          "rmse_length_error_pct": 61.669675736428175,
+          "soft_budget_accuracy": 0.0,
           "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 6.666666666666667,
+          "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 0.0
         },
         "s1_budget": {

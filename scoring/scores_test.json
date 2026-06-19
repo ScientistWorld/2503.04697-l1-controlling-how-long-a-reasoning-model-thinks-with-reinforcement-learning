@@ -9,39 +9,39 @@
     "aime2025_short_1024": {
       "results": {
         "deepscaler_prompt_only": {
-          "accuracy": 26.666666666666668,
+          "accuracy": 33.33333333333333,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 282.03125,
-          "mean_generated_tokens": 3912.0,
+          "mean_abs_length_error_pct": 275.9244791666667,
+          "mean_generated_tokens": 3849.4666666666667,
           "n_examples": 15,
-          "rmse_length_error_pct": 285.52213924368635,
+          "rmse_length_error_pct": 280.032532482306,
           "soft_budget_accuracy": 0.0,
           "soft_violation_rate": 100.0,
           "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 100.0
         },
         "l1_exact": {
-          "accuracy": 0.0,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 21.901041666666668,
-          "mean_generated_tokens": 907.7333333333333,
+          "mean_abs_length_error_pct": 20.911458333333332,
+          "mean_generated_tokens": 917.8666666666667,
           "n_examples": 15,
-          "rmse_length_error_pct": 27.633739441148787,
-          "soft_budget_accuracy": 0.0,
+          "rmse_length_error_pct": 27.253431564920447,
+          "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 6.666666666666667,
-          "strict_budget_accuracy": 0.0,
+          "strict_budget_accuracy": 6.666666666666667,
           "strict_violation_rate": 13.333333333333334
         },
         "l1_max": {
-          "accuracy": 0.0,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 33.6328125,
-          "mean_generated_tokens": 679.6,
+          "mean_abs_length_error_pct": 33.88671875,
+          "mean_generated_tokens": 677.0,
           "n_examples": 15,
-          "rmse_length_error_pct": 37.71600185139322,
-          "soft_budget_accuracy": 0.0,
+          "rmse_length_error_pct": 38.127606412251204,
+          "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 0.0,
+          "strict_budget_accuracy": 6.666666666666667,
           "strict_violation_rate": 0.0
         },
         "s1_budget": {
@@ -61,7 +61,7 @@
     "aime2025_short_512": {
       "results": {
         "deepscaler_prompt_only": {
-          "accuracy": 13.333333333333334,
+          "accuracy": 20.0,
           "extreme_underuse_rate": 0.0,
           "mean_abs_length_error_pct": 681.9140625,
           "mean_generated_tokens": 4003.4,
@@ -75,25 +75,25 @@
         "l1_exact": {
           "accuracy": 0.0,
           "extreme_underuse_rate": 0.0,
-          "mean_abs_length_error_pct": 21.40625,
-          "mean_generated_tokens": 431.6,
+          "mean_abs_length_error_pct": 20.520833333333332,
+          "mean_generated_tokens": 436.1333333333333,
           "n_examples": 15,
-          "rmse_length_error_pct": 24.14608133455829,
+          "rmse_length_error_pct": 23.741624928209333,
           "soft_budget_accuracy": 0.0,
           "soft_violation_rate": 0.0,
           "strict_budget_accuracy": 0.0,
           "strict_violation_rate": 13.333333333333334
         },
         "l1_max": {
-          "accuracy": 0.0,
+          "accuracy": 6.666666666666667,
           "extreme_underuse_rate": 13.333333333333334,
-          "mean_abs_length_error_pct": 49.661458333333336,
-          "mean_generated_tokens": 258.26666666666665,
+          "mean_abs_length_error_pct": 49.166666666666664,
+          "mean_generated_tokens": 260.8,
           "n_examples": 15,
-          "rmse_length_error_pct": 53.7455617565641,
-          "soft_budget_accuracy": 0.0,
+          "rmse_length_error_pct": 53.33039911463782,
+          "soft_budget_accuracy": 6.666666666666667,
           "soft_violation_rate": 0.0,
-          "strict_budget_accuracy": 0.0,
+          "strict_budget_accuracy": 6.666666666666667,
           "strict_violation_rate": 6.666666666666667
         },
         "s1_budget": {
