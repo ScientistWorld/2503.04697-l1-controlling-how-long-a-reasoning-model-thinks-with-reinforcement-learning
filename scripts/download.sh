@@ -19,17 +19,19 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-mkdir -p data/aime2025 data/downloads
+mkdir -p data/downloads/aime2025
 
-if [ ! -s data/aime2025/aime2025-I.jsonl ]; then
+if [ ! -s data/downloads/aime2025/aime2025-I.jsonl ]; then
   curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-I.jsonl \
-    -o data/aime2025/aime2025-I.jsonl
+    -o data/downloads/aime2025/aime2025-I.jsonl
 fi
-if [ ! -s data/aime2025/aime2025-II.jsonl ]; then
+if [ ! -s data/downloads/aime2025/aime2025-II.jsonl ]; then
   curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-II.jsonl \
-    -o data/aime2025/aime2025-II.jsonl
+    -o data/downloads/aime2025/aime2025-II.jsonl
 fi
-python3 data/prepare_aime2025.py
+python3 data/prepare_aime2025.py \
+  --data-dir data/downloads/aime2025 \
+  --output data/aime2025_eval.jsonl
 
 if [ ! -s data/downloads/L1-Qwen-1.5B-Max/model.safetensors.index.json ]; then
   uv tool run --from huggingface-hub hf download l3lab/L1-Qwen-1.5B-Max \

@@ -25,7 +25,7 @@ def iter_rows(data_dir: Path):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=Path("data/aime2025"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/downloads/aime2025"))
     parser.add_argument("--output", type=Path, default=Path("data/aime2025_eval.jsonl"))
     args = parser.parse_args()
 

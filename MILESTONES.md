@@ -32,3 +32,8 @@
 - Validation attempt 1 flagged the previous 512-token L1-Exact reference value as inconsistent with reproduced outputs.
 - Re-reading the paper showed that the exact AIME2025 L1-Exact reference is reported for the 1024-token setting, not as a comparable 512-token table value in the markdown.
 - The unsupported 512-token L1-Exact paper-comparison row was removed from official scoring; validation now passes with the milestone unchanged.
+
+### [2026-06-19 17:16] - core_claim_plus
+- Final verification confirmed canonical job `84cafcdf-b59` completed successfully and `python3 validate.py --compare` passes.
+- Download portability was tightened by moving raw public AIME2025 fetches under `data/downloads/aime2025/`.
+- The final action keeps the milestone at `core_claim_plus`.
