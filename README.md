@@ -31,7 +31,7 @@ The paper introduces Length Controlled Policy Optimization (LCPO), a reinforceme
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2503.04697 --mode innovate --agent claude-code
 sw evaluate 2503.04697
 ```
