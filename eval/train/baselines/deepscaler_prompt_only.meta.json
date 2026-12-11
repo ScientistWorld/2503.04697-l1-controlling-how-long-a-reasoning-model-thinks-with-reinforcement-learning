@@ -1,0 +1,11 @@
+{
+  "fingerprint": "063758af5e3a63c4abe588409594eb12803cb5ab41c5e6176f4c79a46901dc61",
+  "slice": "train",
+  "spec": {
+    "kind": "plain",
+    "max": "{question}\n\nLet's think step by step and output the final answer within \\boxed{}. Think for maximum {budget} tokens.",
+    "exact": "{question}\n\nLet's think step by step and output the final answer within \\boxed{}. Think for {budget} tokens."
+  },
+  "s1": null,
+  "base_model": "agentica-org/DeepScaleR-1.5B-Preview"
+}

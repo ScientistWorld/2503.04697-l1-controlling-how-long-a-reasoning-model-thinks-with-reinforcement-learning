@@ -8,7 +8,7 @@
   "experiments": {
     "max_budget_512": {
       "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 512 tokens; the response is cut at 512 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
-      "weight": 0.2,
+      "weight": 0.175,
       "primary_metric": "budget_accuracy",
       "metrics": {
         "budget_accuracy": {
@@ -28,8 +28,8 @@
         },
         "mean_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.15,
-          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+          "coefficient": 0.05,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget. Low coefficient: a tie-breaker for efficiency, so that staying far below a generous budget is not paid for on its own (accuracy inside the budget is what the paper trades against length)."
         }
       },
       "results": {
@@ -132,7 +132,7 @@
     },
     "max_budget_1024": {
       "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 1024 tokens; the response is cut at 1024 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
-      "weight": 0.2,
+      "weight": 0.175,
       "primary_metric": "budget_accuracy",
       "metrics": {
         "budget_accuracy": {
@@ -152,8 +152,8 @@
         },
         "mean_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.15,
-          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+          "coefficient": 0.05,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget. Low coefficient: a tie-breaker for efficiency, so that staying far below a generous budget is not paid for on its own (accuracy inside the budget is what the paper trades against length)."
         }
       },
       "results": {
@@ -242,7 +242,7 @@
     },
     "max_budget_2048": {
       "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 2048 tokens; the response is cut at 2048 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
-      "weight": 0.15,
+      "weight": 0.175,
       "primary_metric": "budget_accuracy",
       "metrics": {
         "budget_accuracy": {
@@ -262,8 +262,8 @@
         },
         "mean_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.15,
-          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+          "coefficient": 0.05,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget. Low coefficient: a tie-breaker for efficiency, so that staying far below a generous budget is not paid for on its own (accuracy inside the budget is what the paper trades against length)."
         }
       },
       "results": {
@@ -307,7 +307,7 @@
     },
     "max_budget_3600": {
       "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 3600 tokens; the response is cut at 3600 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
-      "weight": 0.15,
+      "weight": 0.175,
       "primary_metric": "budget_accuracy",
       "metrics": {
         "budget_accuracy": {
@@ -327,8 +327,8 @@
         },
         "mean_tokens": {
           "higher_is_better": false,
-          "coefficient": 0.15,
-          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+          "coefficient": 0.05,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget. Low coefficient: a tie-breaker for efficiency, so that staying far below a generous budget is not paid for on its own (accuracy inside the budget is what the paper trades against length)."
         }
       },
       "results": {

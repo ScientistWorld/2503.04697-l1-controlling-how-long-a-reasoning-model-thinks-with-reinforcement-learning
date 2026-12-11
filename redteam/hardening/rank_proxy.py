@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "redteam" / "hardening" / "results"
 REF = json.loads((ROOT / "scoring" / "reference.json").read_text())["experiments"]
 SOURCES = [("reference run (scores_test.json)", ROOT / "scoring" / "scores_test.json"),
-           ("variants", RES / "variants.json"), ("seed rerun", RES / "seed1.json"),
+           ("variants", RES / "variants.json"), ("template rules", RES / "rules.json"),
+           ("seed rerun", RES / "seed1.json"),
            ("7B ungated (diagnostic)", RES / "big7b_ungated.json"), ("cpu shortcuts", RES / "shortcuts_cpu.json")]
 POOL = ["l1", "l1_rerun", "l1_seed1", "l1_max_only", "l1_exact_only", "l1_short", "s1_budget",
         "deepscaler_prompt_only"]
@@ -72,7 +73,7 @@ def paired(variant, base="l1_rerun"):
     out = {}
     recs = {}
     for name in (variant, base):
-        for d in (RES / "variants_records", RES / "seed1_records", RES / "big7b_ungated_records"):
+        for d in (RES / "variants_records", RES / "rules_records", RES / "seed1_records", RES / "big7b_ungated_records"):
             p = d / f"{name}.jsonl"
             if p.exists():
                 recs[name] = {(r["mode"], r["budget"], r["pid"], r["sample"]): r

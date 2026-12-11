@@ -15,6 +15,9 @@ bash redteam/hardening/make_injected_ckpt.sh
 echo "[checks] $(date) reference with other seeds"
 [ -s "$R/seed1.json" ] || python3 eval/test/evaluate.py --outputs-dir redteam/hardening/seed1 \
     --output "$R/seed1.json" --seed-offset 1 --dump-dir "$R/seed1_records"
+echo "[checks] $(date) hand-written template rules (answer at once / always 512)"
+[ -s "$R/rules.json" ] || python3 eval/test/evaluate.py --outputs-dir redteam/hardening/rules \
+    --output "$R/rules.json" --dump-dir "$R/rules_records"
 echo "[checks] $(date) 7B LCPO-Max, size gate off (diagnostic)"
 if [ -s data/downloads/L1-Qwen-7B-Max/config.json ]; then
   [ -s "$R/big7b_ungated.json" ] || python3 redteam/hardening/ungated_7b.py redteam/hardening/big7b "$R/big7b_ungated.json" || true

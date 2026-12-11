@@ -246,3 +246,6 @@ core.[0-9]*
 # hardening check artifacts: per-response records carry test answers; checkpoints are large
 redteam/hardening/results/*_records/
 redteam/hardening/work/
+
+# runtime config written by vLLM inside jobs
+.config/

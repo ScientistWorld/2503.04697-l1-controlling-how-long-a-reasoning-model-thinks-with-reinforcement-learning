@@ -1,0 +1,17 @@
+{
+  "fingerprint": "217f7932c7fd1b7ab821192463042e2534b63a0227ed42f1efa08b85db936b9b",
+  "slice": "test",
+  "spec": {
+    "kind": "s1",
+    "max": "{question}\n\nLet's think step by step and output the final answer within \\boxed{}.",
+    "exact": "{question}\n\nLet's think step by step and output the final answer within \\boxed{}."
+  },
+  "s1": {
+    "answer_reserve": 32,
+    "max_wait_rounds": 8,
+    "wait": "\nWait",
+    "cue_close": "\n</think>\n\nThe final answer is $\\boxed{",
+    "cue_open": "\n\nThe final answer is $\\boxed{"
+  },
+  "base_model": "agentica-org/DeepScaleR-1.5B-Preview"
+}

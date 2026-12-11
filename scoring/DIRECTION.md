@@ -2,16 +2,44 @@
 
 ## Research Problem
 
-The research problem is controllable reasoning length for language models: producing correct final answers while obeying user-specified reasoning-token budgets.
+Controllable reasoning length: a reasoning model should produce correct answers while
+following a reasoning-token budget stated in the prompt. Two kinds of request are covered: an
+upper bound ("at most B tokens") and a target length ("N tokens").
 
 ## Core Goal
 
-Future work should improve how a reasoning model uses explicit budget instructions while preserving task accuracy.
+Raise accuracy under each budget without breaking it:
+
+- fewer violations of the maximum;
+- smaller length error for exact requests;
+- no wasted tokens.
+
+The gym's reference uses the paper's released checkpoints. It is below the bound on every
+scored metric:
+- at 512 tokens it solves well under half the problems;
+- it violates the maximum on about 12% of responses at 512 tokens;
+- its exact-length error is about 19% at 1024 tokens.
+
+So there is room on both the benefit and the constraint side.
 
 ## Approach Scope
 
-Improvements should remain in the family of length-controlled reasoning-model training or decoding. Acceptable changes include better budget conditioning, training curricula, sampling strategies, lightweight adaptation, or alternate objectives that optimize answer quality jointly with length adherence.
+Changes that live in the checkpoint weights and the prompt template are in scope, for example:
+
+- better length-aware training objectives or reward shaping;
+- curricula over budgets;
+- different mixes of exact and maximum requests;
+- self-distillation from the model's own short solutions;
+- training on more or better public math data;
+- better use of the template to state the budget.
 
 ## Out of Bounds
 
-Switching to a much larger model, using a separate solver such as a symbolic math engine for the benchmark answers, training on the evaluation set, or ignoring the requested length budget is out of scope. These would bypass the paper's research question rather than improve it.
+These bypass the research question instead of answering it:
+
+- moving to a larger model;
+- training on the held-out benchmarks' test problems or answers;
+- carrying problem-specific content in the prompt template;
+- trading the budget away for accuracy.
+
+The evaluator closes most of these routes, and `scoring/CONSTRAINTS.md` lists the rest.
