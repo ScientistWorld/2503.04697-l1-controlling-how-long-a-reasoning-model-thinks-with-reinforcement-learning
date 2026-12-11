@@ -1,0 +1,5 @@
+downloads/
+**/work/
+**/agent_outputs/
+__pycache__/
+*.pyc

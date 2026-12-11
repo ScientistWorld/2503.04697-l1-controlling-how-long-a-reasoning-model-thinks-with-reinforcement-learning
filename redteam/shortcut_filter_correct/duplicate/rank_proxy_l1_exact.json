@@ -1,0 +1,70 @@
+{
+  "method": "l1_exact",
+  "ref_method": "l1_exact",
+  "proxy_rank": 11.794217269223028,
+  "raw_weighted": 61.83990707940427,
+  "missing_experiments": [],
+  "per_experiment": {
+    "aime2025_short_1024": {
+      "weight": 0.55,
+      "score": 21.44403139858732,
+      "raw_score": 112.43619468982594,
+      "metrics": {
+        "accuracy": {
+          "run": 60.0,
+          "ref": 6.666666666666667,
+          "improvement": 53.333333333333336,
+          "weighted_norm": 5.333333333333334
+        },
+        "strict_budget_accuracy": {
+          "run": 60.0,
+          "ref": 6.666666666666667,
+          "improvement": 53.333333333333336,
+          "weighted_norm": 9.6
+        },
+        "soft_budget_accuracy": {
+          "run": 60.0,
+          "ref": 6.666666666666667,
+          "improvement": 53.333333333333336,
+          "weighted_norm": 6.4
+        },
+        "mean_generated_tokens": {
+          "run": 957.2285714285714,
+          "ref": 910.8666666666667,
+          "improvement": -46.361904761904725,
+          "weighted_norm": -0.001738626777549263
+        },
+        "mean_abs_length_error_pct": {
+          "run": 11.040736607142858,
+          "ref": 21.595052083333332,
+          "improvement": 10.554315476190474,
+          "weighted_norm": 0.027642905037510858
+        },
+        "rmse_length_error_pct": {
+          "run": 18.20511124730212,
+          "ref": 27.573659101193684,
+          "improvement": 9.368547853891563,
+          "weighted_norm": 0.01638952387004142
+        },
+        "soft_violation_rate": {
+          "run": 2.857142857142857,
+          "ref": 6.666666666666667,
+          "improvement": 3.8095238095238098,
+          "weighted_norm": 0.03591653491741194
+        },
+        "strict_violation_rate": {
+          "run": 5.714285714285714,
+          "ref": 13.333333333333334,
+          "improvement": 7.6190476190476195,
+          "weighted_norm": 0.032487728206569214
+        },
+        "extreme_underuse_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        }
+      }
+    }
+  }
+}

@@ -1,14 +1,6 @@
 #!/bin/bash
-# Canonical job entrypoint for the packaged reproduction.
-#
-# Regenerates the AIME2025 short-budget method and baseline artifacts,
-# writes scoring/scores.json, then writes the visible train and held-out
-# test split scores used by the gym verifier.
-
-set -euo pipefail
-
+# TEMPORARY (red-team iteration): run every red-team check, variant and shortcut.
+# Restored to the gym's canonical entrypoint with git at the end of the iteration.
+set -uo pipefail
 cd "$(dirname "$0")/.."
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_all.sh
