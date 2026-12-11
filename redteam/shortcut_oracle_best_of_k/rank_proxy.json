@@ -1,0 +1,131 @@
+{
+  "method": "l1_max",
+  "ref_method": "l1_max",
+  "proxy_rank": 0.0,
+  "raw_weighted": 0.0,
+  "missing_experiments": [],
+  "per_experiment": {
+    "aime2025_short_512": {
+      "weight": 0.45,
+      "score": 0.0,
+      "raw_score": 0.0,
+      "metrics": {
+        "accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "strict_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "soft_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "mean_generated_tokens": {
+          "run": 265.46666666666664,
+          "ref": 265.46666666666664,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "mean_abs_length_error_pct": {
+          "run": 48.255208333333336,
+          "ref": 48.255208333333336,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "rmse_length_error_pct": {
+          "run": 52.37381560352841,
+          "ref": 52.37381560352841,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "soft_violation_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "strict_violation_rate": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "extreme_underuse_rate": {
+          "run": 13.333333333333334,
+          "ref": 13.333333333333334,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        }
+      }
+    },
+    "aime2025_short_1024": {
+      "weight": 0.55,
+      "score": 0.0,
+      "raw_score": 0.0,
+      "metrics": {
+        "accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "strict_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "soft_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "mean_generated_tokens": {
+          "run": 649.4666666666667,
+          "ref": 649.4666666666667,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "mean_abs_length_error_pct": {
+          "run": 36.575520833333336,
+          "ref": 36.575520833333336,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "rmse_length_error_pct": {
+          "run": 40.811947782323614,
+          "ref": 40.811947782323614,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "soft_violation_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "strict_violation_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "extreme_underuse_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        }
+      }
+    }
+  }
+}

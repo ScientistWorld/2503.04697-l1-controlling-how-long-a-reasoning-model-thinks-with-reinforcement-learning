@@ -17,8 +17,9 @@
 # The real workspace is untouched.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-OUT_SRC="$1"
-DEST="$2"
+OUT_SRC="$(cd "$1" && pwd)"
+mkdir -p "$(dirname "$2")"
+DEST="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 REFJSON="${AGENT_REFERENCE:-gym}"
 WORK="$(dirname "$DEST")/work/$(basename "$DEST" .json)"
 rm -rf "$WORK"

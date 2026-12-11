@@ -1,0 +1,70 @@
+{
+  "method": "l1_exact",
+  "ref_method": "l1_exact",
+  "proxy_rank": 0.8068055109121016,
+  "raw_weighted": 5.164310206424899,
+  "missing_experiments": [],
+  "per_experiment": {
+    "aime2025_short_1024": {
+      "weight": 0.55,
+      "score": 1.4669191107492756,
+      "raw_score": 9.389654920772543,
+      "metrics": {
+        "accuracy": {
+          "run": 13.333333333333334,
+          "ref": 6.666666666666667,
+          "improvement": 6.666666666666667,
+          "weighted_norm": 0.6666666666666667
+        },
+        "strict_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "soft_budget_accuracy": {
+          "run": 13.333333333333334,
+          "ref": 6.666666666666667,
+          "improvement": 6.666666666666667,
+          "weighted_norm": 0.8
+        },
+        "mean_generated_tokens": {
+          "run": 910.2666666666667,
+          "ref": 910.8666666666667,
+          "improvement": 0.6000000000000227,
+          "weighted_norm": 2.2500716307643346e-05
+        },
+        "mean_abs_length_error_pct": {
+          "run": 21.536458333333332,
+          "ref": 21.595052083333332,
+          "improvement": 0.05859375,
+          "weighted_norm": 0.00015346343120930422
+        },
+        "rmse_length_error_pct": {
+          "run": 27.529941788997647,
+          "ref": 27.573659101193684,
+          "improvement": 0.04371731219603703,
+          "weighted_norm": 7.647993509190171e-05
+        },
+        "soft_violation_rate": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "strict_violation_rate": {
+          "run": 13.333333333333334,
+          "ref": 13.333333333333334,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "extreme_underuse_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        }
+      }
+    }
+  }
+}

@@ -56,7 +56,7 @@
           "run": 5.714285714285714,
           "ref": 13.333333333333334,
           "improvement": 7.6190476190476195,
-          "weighted_norm": 0.032487728206569214
+          "weighted_norm": 0.03248772820656921
         },
         "extreme_underuse_rate": {
           "run": 0.0,

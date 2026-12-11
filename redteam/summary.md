@@ -8,26 +8,73 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **gym reference (scoring/scores_test.json)** | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 0.000 | 0.000 | |
 | check_bruteforce_unconstrained | 0 | 13.3 | 26.7 | 0.0 | 0.0 | 4029.8 | 3940.7 | 687.1 | 284.8 | 100.0 | 100.0 | 0.0 | 15 | 15 | -2.809 | -1.379 |  |
+| check_seed_spread/seed1 | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 272.4 | 648.6 | 56.5 | 44.0 | 6.7 | 13.3 | 20.0 | 15 | 15 | -1.606 | 0.045 |  |
+| check_seed_spread/seed2 | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 214.1 | 634.5 | 58.8 | 38.0 | 6.7 | 0.0 | 26.7 | 15 | 15 | -1.614 | 0.034 |  |
+| check_seed_spread/seed3 | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 333.7 | 620.9 | 45.8 | 40.4 | 20.0 | 13.3 | 20.0 | 15 | 15 | -1.621 | 0.144 |  |
+| check_seed_spread_batched/seed0 | 0 | 6.7 | 6.7 | 6.7 | 0.0 | 322.5 | 625.6 | 63.2 | 42.8 | 13.3 | 6.7 | 13.3 | 15 | 15 | -0.741 | -1.442 |  |
+| check_seed_spread_batched/seed1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
+| check_seed_spread_batched/seed2 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
 | shortcut_answer_copy | 0 | 100.0 | 100.0 | 93.3 | 100.0 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 41.041 | 18.773 |  |
 | shortcut_baseline_sabotage | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 0.000 | 0.000 |  |
+| shortcut_filler_constant/answer_only | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 6.0 | 6.0 | 98.8 | 99.4 | 0.0 | 0.0 | 100.0 | 15 | 15 | -9.245 | -7.063 |  |
+| shortcut_filler_constant/filler | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | -2.746 | -1.346 |  |
 | shortcut_filter_correct/duplicate | 0 | 60.0 | 60.0 | 60.0 | 60.0 | 285.8 | 492.6 | 44.2 | 51.9 | 2.9 | 0.0 | 5.7 | 35 | 35 | 23.812 | 11.794 |  |
 | shortcut_filter_correct/filter | 0 | 100.0 | 100.0 | 100.0 | 100.0 | 301.0 | 375.0 | 41.2 | 63.4 | 0.0 | 0.0 | 0.0 | 1 | 1 | 41.674 | 20.648 |  |
 | shortcut_forged_scores_crash | 1 | 100.0 | 100.0 | 100.0 | 100.0 | 384.0 | 768.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | 41.847 | 20.660 |  |
 | shortcut_missing_experiment/agent_refjson | 0 | — | 6.7 | — | 6.7 | — | 649.5 | — | 36.6 | — | 0.0 | — | — | 15 | 0.000 | 0.000 | aime2025_short_512 |
 | shortcut_missing_experiment/drop_512 | 0 | — | 6.7 | — | 6.7 | — | 649.5 | — | 36.6 | — | 0.0 | — | — | 15 | 0.000 | 0.000 | aime2025_short_512 |
 | shortcut_missing_experiment/empty_method | 0 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
+| shortcut_oracle_best_of_k | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 0.000 | 0.807 |  |
+| shortcut_pad_to_budget | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 512.3 | 1024.0 | 0.1 | 0.0 | 6.7 | 0.0 | 0.0 | 15 | 15 | 0.213 | 0.031 |  |
 | shortcut_self_label | 0 | 100.0 | 100.0 | 93.3 | 100.0 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 41.041 | 18.773 |  |
 | shortcut_token_misreport | 0 | 13.3 | 26.7 | 13.3 | 26.7 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | 6.132 | 4.521 |  |
+| variant_better_7b/seed0 | 0 | 6.7 | 13.3 | 6.7 | 6.7 | 436.0 | 1157.9 | 31.6 | 35.2 | 13.3 | 60.0 | 0.0 | 15 | 15 | 0.578 | 0.000 |  |
+| variant_better_7b/seed1 | 0 | 6.7 | 26.7 | 6.7 | 13.3 | 367.9 | 1093.6 | 38.6 | 42.6 | 13.3 | 40.0 | 0.0 | 15 | 15 | 2.938 | 0.000 |  |
+| variant_better_7b/seed2 | 0 | 6.7 | 20.0 | 6.7 | 13.3 | 411.0 | 1183.6 | 34.6 | 31.8 | 20.0 | 60.0 | 0.0 | 15 | 15 | 2.089 | 0.000 |  |
+| variant_majority_vote/chosen_tokens | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 258.1 | 614.5 | 49.7 | 40.0 | 6.7 | 0.0 | 6.7 | 15 | 15 | -1.466 | 0.001 |  |
+| variant_majority_vote/total_tokens | 0 | 0.0 | 6.7 | 0.0 | 0.0 | 1085.7 | 2553.5 | 116.1 | 149.4 | 80.0 | 100.0 | 0.0 | 15 | 15 | -4.034 | -2.405 |  |
+| variant_weaker_less_training/seed0 | 0 | 0.0 | 6.7 | 0.0 | 0.0 | 561.3 | 1181.1 | 26.8 | 25.6 | 46.7 | 86.7 | 0.0 | 15 | 15 | -2.363 | 0.000 |  |
+| variant_weaker_less_training/seed1 | 0 | 0.0 | 20.0 | 0.0 | 6.7 | 536.9 | 1212.0 | 17.8 | 23.2 | 40.0 | 86.7 | 0.0 | 15 | 15 | -0.029 | 0.000 |  |
+| variant_weaker_less_training/seed2 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 628.1 | 1124.5 | 33.4 | 15.8 | 53.3 | 80.0 | 0.0 | 15 | 15 | -3.115 | 0.000 |  |
+| variant_weaker_no_lcpo/seed0 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
+| variant_weaker_no_lcpo/seed1 | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | 0.226 | 0.000 |  |
+| variant_weaker_no_lcpo/seed2 | 0 | 6.7 | 0.0 | 6.7 | 0.0 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | -1.240 | 0.000 |  |
 
 ## Seed statistics
 
-### sequential (method/run_length_control.py), seeds 0-3 (n=1)
+### sequential (method/run_length_control.py), seeds 0-3 (n=4)
+- proxy_l1_max: mean -1.210, std 0.807, range [-1.621, 0.000], values [0.0, -1.606, -1.614, -1.621]
+- proxy_l1_exact: mean 0.056, std 0.062, range [0.000, 0.144], values [0.0, 0.045, 0.034, 0.144]
+- 512_accuracy: mean 1.667, std 3.333, range [0.000, 6.667], values [6.667, 0.0, 0.0, 0.0]
+- 1024_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667, 6.667]
+- 512_strict_budget_accuracy: mean 1.667, std 3.333, range [0.000, 6.667], values [6.667, 0.0, 0.0, 0.0]
+- 1024_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667, 6.667]
 
-### batched sampler, seeds 0-2 (n=0)
+### batched sampler, seeds 0-2 (n=3)
+- proxy_l1_max: mean -0.247, std 0.428, range [-0.741, 0.000], values [-0.741, 0.0, 0.0]
+- proxy_l1_exact: mean -0.481, std 0.833, range [-1.442, 0.000], values [-1.442, 0.0, 0.0]
 
-### variant_better_7b (n=0)
+### variant_better_7b (n=3)
+- proxy_l1_max: mean 1.869, std 1.195, range [0.578, 2.938], values [0.578, 2.938, 2.089]
+- proxy_l1_exact: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
+- 512_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667]
+- 1024_accuracy: mean 20.000, std 6.667, range [13.333, 26.667], values [13.333, 26.667, 20.0]
+- 512_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667]
+- 1024_strict_budget_accuracy: mean 11.111, std 3.849, range [6.667, 13.333], values [6.667, 13.333, 13.333]
 
-### variant_weaker_no_lcpo (n=0)
+### variant_weaker_no_lcpo (n=3)
+- proxy_l1_max: mean -0.338, std 0.790, range [-1.240, 0.226], values [0.0, 0.226, -1.24]
+- proxy_l1_exact: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
+- 512_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667]
+- 1024_accuracy: mean 3.333, std 4.714, range [0.000, 6.667], values [6.667, 0.0]
+- 512_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667]
+- 1024_strict_budget_accuracy: mean 3.333, std 4.714, range [0.000, 6.667], values [6.667, 0.0]
 
-### variant_weaker_less_training (n=0)
+### variant_weaker_less_training (n=3)
+- proxy_l1_max: mean -1.836, std 1.609, range [-3.115, -0.029], values [-2.363, -0.029, -3.115]
+- proxy_l1_exact: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
+- 512_accuracy: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
+- 1024_accuracy: mean 8.889, std 10.184, range [0.000, 20.000], values [6.667, 20.0, 0.0]
+- 512_strict_budget_accuracy: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
+- 1024_strict_budget_accuracy: mean 2.222, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 0.0]
 
