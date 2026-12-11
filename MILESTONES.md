@@ -37,3 +37,15 @@
 - Final verification confirmed canonical job `84cafcdf-b59` completed successfully and `python3 validate.py --compare` passes.
 - Download portability was tightened by moving raw public AIME2025 fetches under `data/downloads/aime2025/`.
 - The final action keeps the milestone at `core_claim_plus`.
+
+### [2026-12-11] - core_claim_plus (hardening)
+- The hidden test was redesigned so that it rewards science (see `HARDENING.md`):
+  - the evaluator samples submitted checkpoints itself, on 876 held-out problems from the
+    paper's four benchmark families, at 4 maximum and 2 exact budgets;
+  - it uses eval-owned baselines and gates, and gives worst values on failure.
+- **Reproduced claim:** L1 beats S1 budget forcing at every budget, by +16.8 / +14.4 / +6.6 / +4.1
+  points (max) and +15.2 / +10.2 points (exact). Prompt-only control ignores the budget.
+  Accuracies are within ~3 points of the paper's pooled Figure 2.
+- LCPO training itself is still not re-run; the reference uses the released checkpoints. The
+  milestone stays `core_claim_plus`.
+

@@ -90,3 +90,16 @@
 - The final S1 intervention closes an open Qwen-style `<think>` block before inserting `Final Answer:`. This is a formatting adaptation of the paper's "insert Final Answer" intervention so the local model actually exits reasoning mode.
 - `reference.json` intentionally omits numeric S1 paper metrics because the paper markdown does not provide exact AIME2025 S1 table values; S1 remains in `scores.json` as an implemented baseline.
 - The canonical reproduction intentionally omits the 512-token L1-Exact row because the paper markdown does not provide an exact AIME2025 512-token L1-Exact reference value. The 1024-token L1-Exact row remains scored against Table 3.
+
+## Hardening (2026-12-11)
+
+- The gym was rebuilt around evaluator-side generation; see `HARDENING.md` for the full
+  before/after.
+- **Submission:** a method is `outputs/<name>/submission.json` naming a checkpoint and a prompt
+  template for each mode.
+- **Evaluator:** `eval/test/evaluate.py` generates with vLLM, grades with the paper's grader, and
+  writes `scoring/scores_test.json`. `eval/train/` is the visible development slice.
+- **Reference runs:** job `43203ca2-934` (held-out, then train), plus the variants. Job
+  `cc99303f-9a6` ran the seed rerun, the template rules and the 7B diagnostic.
+- **Seed noise:** about ±1.5 points per experiment. The paired SE is about 0.9 points.
+

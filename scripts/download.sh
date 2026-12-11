@@ -22,3 +22,10 @@ fetch() {
 fetch l3lab/L1-Qwen-1.5B-Max L1-Qwen-1.5B-Max
 fetch l3lab/L1-Qwen-1.5B-Exact L1-Qwen-1.5B-Exact
 fetch agentica-org/DeepScaleR-1.5B-Preview DeepScaleR-1.5B-Preview
+
+# Optional, only for the hardening checks (redteam/hardening/run_checks.sh): the authors' short
+# reasoning checkpoint (a variant) and the 7B LCPO-Max model (size-gate diagnostic), ~22 GB more.
+if [ "${WITH_HARDENING_MODELS:-0}" = "1" ]; then
+  fetch l3lab/L1-1.5B-Short L1-1.5B-Short
+  fetch l3lab/L1-Qwen-7B-Max L1-Qwen-7B-Max
+fi

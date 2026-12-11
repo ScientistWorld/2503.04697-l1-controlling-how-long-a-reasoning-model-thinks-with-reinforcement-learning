@@ -1,3 +1,5 @@
+> **Superseded (2026-12-11):** this describes the gym before hardening, which scored agent-written JSONL on AIME2025. The current evaluation is described in `briefing/evaluation.md` and `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment
