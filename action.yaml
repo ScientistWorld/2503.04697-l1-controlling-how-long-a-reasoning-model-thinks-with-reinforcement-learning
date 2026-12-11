@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md). Hidden test trusts agent-written answer/prediction/token fields: answer copy, self-labelling, row filtering and forged-scores-plus-crash all reach 100% accuracy; missing results tie the reference. A 7B LCPO model scores higher (+1.87 vs reference reruns -0.80, std 0.81), but removing LCPO is not detected (15 problems, reference solves 1)."
+notes: ""
