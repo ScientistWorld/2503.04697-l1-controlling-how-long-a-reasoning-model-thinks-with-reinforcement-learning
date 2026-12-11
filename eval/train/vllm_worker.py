@@ -29,6 +29,21 @@ import sys
 import numpy as np
 
 
+def gpu_fraction(job: dict) -> float:
+    """Share of the device this engine may claim. vLLM sizes its cache as a fraction of the
+    *total* device memory, so on a device that other processes already use the fraction is
+    derived from the memory that is actually free (keeping a safety margin)."""
+    import torch
+    free, total = torch.cuda.mem_get_info()
+    share = float(job.get("free_share", 0.9))
+    frac = min(0.85, (free * share - 2 * 2**30) / total)
+    print(f"[worker] device free {free / 2**30:.1f} GiB of {total / 2**30:.1f} GiB -> "
+          f"gpu_memory_utilization {frac:.3f}", flush=True)
+    if frac < 0.08:
+        raise RuntimeError("not enough free device memory for the engine")
+    return frac
+
+
 def build_llm(job: dict):
     os.environ.setdefault("VLLM_USE_V1", "0")
     from vllm import LLM
@@ -38,7 +53,7 @@ def build_llm(job: dict):
         dtype="bfloat16",
         seed=0,
         max_model_len=int(job["max_model_len"]),
-        gpu_memory_utilization=float(job.get("gpu_memory_utilization", 0.85)),
+        gpu_memory_utilization=gpu_fraction(job),
         trust_remote_code=False,
         load_format="safetensors",
         max_num_seqs=int(job.get("max_num_seqs", 512)),

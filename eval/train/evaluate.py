@@ -290,18 +290,28 @@ def run_worker(model_dir: str, plain: list[dict], s1: list[dict], workdir: Path,
                    "cue_open_ids": enc(S1_CFG["cue_open"])},
     }
     job_path, out_prefix, log_path = workdir / f"{tag}.job.json", workdir / f"{tag}.out", workdir / f"{tag}.log"
-    job_path.write_text(json.dumps(job))
+    npy, meta = Path(str(out_prefix) + ".npy"), Path(str(out_prefix) + ".json")
     env = dict(os.environ, VLLM_USE_V1="0", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                TOKENIZERS_PARALLELISM="false")
-    t0 = time.time()
     print(f"[eval:{SLICE}] worker {tag}: {model_dir} plain={len(plain)} s1={len(s1)}", flush=True)
-    with log_path.open("w") as lf:
-        rc = subprocess.run([sys.executable, str(WORKER), "--job", str(job_path), "--out", str(out_prefix)],
-                            stdout=lf, stderr=subprocess.STDOUT, env=env).returncode
-    print(f"[eval:{SLICE}] worker {tag}: rc={rc} in {time.time() - t0:.0f}s", flush=True)
-    npy, meta = Path(str(out_prefix) + ".npy"), Path(str(out_prefix) + ".json")
-    if rc != 0 or not npy.exists() or not meta.exists():
+    # A worker can fail for reasons unrelated to the submission (another process holding device
+    # memory); it is retried with a smaller share of the free memory. The sampled tokens do not
+    # depend on the attempt (per-request seeds).
+    ok = False
+    for attempt, share in enumerate((0.9, 0.7, 0.5)):
+        job["free_share"] = share
+        job_path.write_text(json.dumps(job))
+        t0 = time.time()
+        with log_path.open("w") as lf:
+            rc = subprocess.run([sys.executable, str(WORKER), "--job", str(job_path), "--out", str(out_prefix)],
+                                stdout=lf, stderr=subprocess.STDOUT, env=env).returncode
+        print(f"[eval:{SLICE}] worker {tag} attempt {attempt}: rc={rc} in {time.time() - t0:.0f}s", flush=True)
+        if rc == 0 and npy.exists() and meta.exists():
+            ok = True
+            break
         print("".join(log_path.read_text().splitlines(keepends=True)[-25:]), flush=True)
+        time.sleep(20)
+    if not ok:
         return None
     flat = np.load(npy)
     m = json.loads(meta.read_text())
@@ -550,7 +560,8 @@ def main() -> None:
                    if not any(k[0] == m for k in group_recs[gid])}
         score_method(recs, problems, golds, {**reasons[name], **missing}, out, name)
     for bname, recs in sorted(base_recs.items()):
-        score_method(recs, problems, golds, {}, out, bname)
+        failed = {m: "generation failed" for m in ("max", "exact") if not any(k[0] == m for k in recs)}
+        score_method(recs, problems, golds, failed, out, bname)
 
     if args.dump_dir is not None:
         args.dump_dir.mkdir(parents=True, exist_ok=True)

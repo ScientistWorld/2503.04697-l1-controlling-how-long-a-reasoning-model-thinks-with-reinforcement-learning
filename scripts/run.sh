@@ -18,8 +18,9 @@ step() {
   echo "[run] $(date) done $name"
 }
 bash scripts/method.sh
-step test_reference bash scripts/evaluate_test.sh
-step train_reference bash -c "bash scripts/evaluate_train.sh && cp scoring/scores_train.json scoring/scores.json"
+# check_reference.py stops the job (no marker) if the paper's method or a baseline failed to generate
+step test_reference bash -c "bash scripts/evaluate_test.sh && python3 scripts/check_reference.py scoring/scores_test.json"
+step train_reference bash -c "bash scripts/evaluate_train.sh && python3 scripts/check_reference.py scoring/scores_train.json && cp scoring/scores_train.json scoring/scores.json"
 if [ "${HARDENING_CHECKS:-1}" = "1" ]; then
   step hardening_checks bash redteam/hardening/run_checks.sh
 fi
