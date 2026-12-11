@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Resubmission of the hardened-gym check job. The previous job failed because another process held about 86 GB of the GPU, so every vLLM worker ran out of memory. The worker now sizes its memory from what is actually free and retries, and run.sh stops if the reference or a baseline did not generate. Then: frozen eval-owned baselines, reference l1 on test and train, and the hardening checks (variants, seed rerun, CPU shortcuts, 7B with the size gate off, rank proxy)."
