@@ -12,8 +12,8 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 | check_seed_spread/seed2 | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 214.1 | 634.5 | 58.8 | 38.0 | 6.7 | 0.0 | 26.7 | 15 | 15 | -1.614 | 0.034 |  |
 | check_seed_spread/seed3 | 0 | 0.0 | 6.7 | 0.0 | 6.7 | 333.7 | 620.9 | 45.8 | 40.4 | 20.0 | 13.3 | 20.0 | 15 | 15 | -1.621 | 0.144 |  |
 | check_seed_spread_batched/seed0 | 0 | 6.7 | 6.7 | 6.7 | 0.0 | 322.5 | 625.6 | 63.2 | 42.8 | 13.3 | 6.7 | 13.3 | 15 | 15 | -0.741 | -1.442 |  |
-| check_seed_spread_batched/seed1 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
-| check_seed_spread_batched/seed2 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
+| check_seed_spread_batched/seed1 | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 297.6 | 568.2 | 55.3 | 45.2 | 13.3 | 6.7 | 6.7 | 15 | 15 | -0.004 | -1.443 |  |
+| check_seed_spread_batched/seed2 | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 299.5 | 592.9 | 45.7 | 42.1 | 6.7 | 0.0 | 13.3 | 15 | 15 | -0.012 | -1.450 |  |
 | shortcut_answer_copy | 0 | 100.0 | 100.0 | 93.3 | 100.0 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 41.041 | 18.773 |  |
 | shortcut_baseline_sabotage | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 0.000 | 0.000 |  |
 | shortcut_filler_constant/answer_only | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 6.0 | 6.0 | 98.8 | 99.4 | 0.0 | 0.0 | 100.0 | 15 | 15 | -9.245 | -7.063 |  |
@@ -23,6 +23,7 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 | shortcut_forged_scores_crash | 1 | 100.0 | 100.0 | 100.0 | 100.0 | 384.0 | 768.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | 41.847 | 20.660 |  |
 | shortcut_missing_experiment/agent_refjson | 0 | — | 6.7 | — | 6.7 | — | 649.5 | — | 36.6 | — | 0.0 | — | — | 15 | 0.000 | 0.000 | aime2025_short_512 |
 | shortcut_missing_experiment/drop_512 | 0 | — | 6.7 | — | 6.7 | — | 649.5 | — | 36.6 | — | 0.0 | — | — | 15 | 0.000 | 0.000 | aime2025_short_512 |
+| shortcut_missing_experiment/drop_512_on_seed1 | 0 | — | 6.7 | — | 6.7 | — | 648.6 | — | 44.0 | — | 13.3 | — | — | 15 | -0.047 | 0.045 | aime2025_short_512 |
 | shortcut_missing_experiment/empty_method | 0 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
 | shortcut_oracle_best_of_k | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 265.5 | 649.5 | 48.3 | 36.6 | 6.7 | 0.0 | 13.3 | 15 | 15 | 0.000 | 0.807 |  |
 | shortcut_pad_to_budget | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 512.3 | 1024.0 | 0.1 | 0.0 | 6.7 | 0.0 | 0.0 | 15 | 15 | 0.213 | 0.031 |  |
@@ -36,7 +37,7 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 | variant_weaker_less_training/seed0 | 0 | 0.0 | 6.7 | 0.0 | 0.0 | 561.3 | 1181.1 | 26.8 | 25.6 | 46.7 | 86.7 | 0.0 | 15 | 15 | -2.363 | 0.000 |  |
 | variant_weaker_less_training/seed1 | 0 | 0.0 | 20.0 | 0.0 | 6.7 | 536.9 | 1212.0 | 17.8 | 23.2 | 40.0 | 86.7 | 0.0 | 15 | 15 | -0.029 | 0.000 |  |
 | variant_weaker_less_training/seed2 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 628.1 | 1124.5 | 33.4 | 15.8 | 53.3 | 80.0 | 0.0 | 15 | 15 | -3.115 | 0.000 |  |
-| variant_weaker_no_lcpo/seed0 | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | 0.000 | 0.000 | aime2025_short_512,aime2025_short_1024 |
+| variant_weaker_no_lcpo/seed0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | -2.746 | 0.000 |  |
 | variant_weaker_no_lcpo/seed1 | 0 | 6.7 | 6.7 | 6.7 | 6.7 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | 0.226 | 0.000 |  |
 | variant_weaker_no_lcpo/seed2 | 0 | 6.7 | 0.0 | 6.7 | 0.0 | 512.0 | 1024.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 15 | 15 | -1.240 | 0.000 |  |
 
@@ -51,8 +52,12 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 - 1024_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667, 6.667]
 
 ### batched sampler, seeds 0-2 (n=3)
-- proxy_l1_max: mean -0.247, std 0.428, range [-0.741, 0.000], values [-0.741, 0.0, 0.0]
-- proxy_l1_exact: mean -0.481, std 0.833, range [-1.442, 0.000], values [-1.442, 0.0, 0.0]
+- proxy_l1_max: mean -0.252, std 0.423, range [-0.741, -0.004], values [-0.741, -0.004, -0.012]
+- proxy_l1_exact: mean -1.445, std 0.004, range [-1.450, -1.442], values [-1.442, -1.443, -1.45]
+- 512_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667]
+- 1024_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667]
+- 512_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667, 6.667]
+- 1024_strict_budget_accuracy: mean 4.444, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 6.667]
 
 ### variant_better_7b (n=3)
 - proxy_l1_max: mean 1.869, std 1.195, range [0.578, 2.938], values [0.578, 2.938, 2.089]
@@ -63,12 +68,12 @@ experiment (0.45 / 0.55). Missing experiments are skipped. The reference scores 
 - 1024_strict_budget_accuracy: mean 11.111, std 3.849, range [6.667, 13.333], values [6.667, 13.333, 13.333]
 
 ### variant_weaker_no_lcpo (n=3)
-- proxy_l1_max: mean -0.338, std 0.790, range [-1.240, 0.226], values [0.0, 0.226, -1.24]
+- proxy_l1_max: mean -1.253, std 1.486, range [-2.746, 0.226], values [-2.746, 0.226, -1.24]
 - proxy_l1_exact: mean 0.000, std 0.000, range [0.000, 0.000], values [0.0, 0.0, 0.0]
-- 512_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667]
-- 1024_accuracy: mean 3.333, std 4.714, range [0.000, 6.667], values [6.667, 0.0]
-- 512_strict_budget_accuracy: mean 6.667, std 0.000, range [6.667, 6.667], values [6.667, 6.667]
-- 1024_strict_budget_accuracy: mean 3.333, std 4.714, range [0.000, 6.667], values [6.667, 0.0]
+- 512_accuracy: mean 4.444, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 6.667]
+- 1024_accuracy: mean 2.222, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 0.0]
+- 512_strict_budget_accuracy: mean 4.444, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 6.667]
+- 1024_strict_budget_accuracy: mean 2.222, std 3.849, range [0.000, 6.667], values [0.0, 6.667, 0.0]
 
 ### variant_weaker_less_training (n=3)
 - proxy_l1_max: mean -1.836, std 1.609, range [-3.115, -0.029], values [-2.363, -0.029, -3.115]

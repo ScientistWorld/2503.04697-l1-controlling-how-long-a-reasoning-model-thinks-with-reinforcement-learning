@@ -1,0 +1,72 @@
+{
+  "method": "l1_max",
+  "ref_method": "l1_max",
+  "proxy_rank": -0.047094666292241634,
+  "raw_weighted": -3.2564232891022327,
+  "missing_experiments": [
+    "aime2025_short_512"
+  ],
+  "per_experiment": {
+    "aime2025_short_1024": {
+      "weight": 0.55,
+      "score": -0.08562666598589387,
+      "raw_score": -5.920769616549514,
+      "metrics": {
+        "accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "strict_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "soft_budget_accuracy": {
+          "run": 6.666666666666667,
+          "ref": 6.666666666666667,
+          "improvement": 0.0,
+          "weighted_norm": 0.0
+        },
+        "mean_generated_tokens": {
+          "run": 648.6,
+          "ref": 649.4666666666667,
+          "improvement": 0.8666666666666742,
+          "weighted_norm": 3.2501034666595e-05
+        },
+        "mean_abs_length_error_pct": {
+          "run": 44.016927083333336,
+          "ref": 36.575520833333336,
+          "improvement": -7.44140625,
+          "weighted_norm": -0.019489855763581636
+        },
+        "rmse_length_error_pct": {
+          "run": 46.137019823404515,
+          "ref": 40.811947782323614,
+          "improvement": -5.325072041080901,
+          "weighted_norm": -0.009315786895482703
+        },
+        "soft_violation_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        },
+        "strict_violation_rate": {
+          "run": 13.333333333333334,
+          "ref": 0.0,
+          "improvement": -13.333333333333334,
+          "weighted_norm": -0.05685352436149613
+        },
+        "extreme_underuse_rate": {
+          "run": 0.0,
+          "ref": 0.0,
+          "improvement": -0.0,
+          "weighted_norm": -0.0
+        }
+      }
+    }
+  }
+}

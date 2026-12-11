@@ -117,7 +117,7 @@
           "run": 60.0,
           "ref": 0.0,
           "improvement": -60.0,
-          "weighted_norm": -0.2558408596267325
+          "weighted_norm": -0.25584085962673253
         },
         "extreme_underuse_rate": {
           "run": 0.0,

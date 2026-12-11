@@ -1,7 +1,7 @@
 {
   "method": "l1_max",
   "ref_method": "l1_max",
-  "proxy_rank": -0.02887600173222271,
+  "proxy_rank": -0.028876001732222933,
   "raw_weighted": -18.921995636950623,
   "missing_experiments": [],
   "per_experiment": {
@@ -68,7 +68,7 @@
     },
     "aime2025_short_1024": {
       "weight": 0.55,
-      "score": 2.604296418777929,
+      "score": 2.6042964187779285,
       "raw_score": -19.742561424798595,
       "metrics": {
         "accuracy": {
@@ -117,7 +117,7 @@
           "run": 86.66666666666667,
           "ref": 0.0,
           "improvement": -86.66666666666667,
-          "weighted_norm": -0.3695479083497248
+          "weighted_norm": -0.36954790834972484
         },
         "extreme_underuse_rate": {
           "run": 0.0,

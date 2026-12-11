@@ -68,7 +68,7 @@
     },
     "aime2025_short_1024": {
       "weight": 0.55,
-      "score": -0.08562666598589386,
+      "score": -0.08562666598589387,
       "raw_score": -5.920769616549514,
       "metrics": {
         "accuracy": {
@@ -117,7 +117,7 @@
           "run": 13.333333333333334,
           "ref": 0.0,
           "improvement": -13.333333333333334,
-          "weighted_norm": -0.05685352436149612
+          "weighted_norm": -0.05685352436149613
         },
         "extreme_underuse_rate": {
           "run": 0.0,
