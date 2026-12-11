@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Remaining hardening checks after node failures killed job 43203ca2. The reference test/train runs and variants are done and their markers skip them. This job runs: the reference with seed offset 1 (seed noise), the hand-written template rules (answer at once / always 512), L1-7B-Max with the size gate off (diagnostic), and the rank proxy."
+notes: "Hardening complete (see HARDENING.md). The hidden test now samples submitted checkpoints itself (vLLM, evaluator-owned tokenizer, prompt format and seeds) on 876 held-out problems, at 4 max and 2 exact budgets. It grades with an answer key loaded after generation and uses frozen eval-owned baselines, gates, and worst values on failure. All red-team shortcuts are closed. The reference reproduces Figure 2 within about 3 points: L1 beats S1 at every budget, by +4 to +17 points. A 7B LCPO model beats the reference by about 6 points at every budget (paired SE about 0.9). Weaker variants and hand-written rules score clearly below the reference, and seed noise on the proxy is about 0.01. Max-budget weights are now equal and the mean_tokens coefficient is 0.05, so the authors' budget-agnostic L1-Short only ties (+0.03). scripts/run.sh reproduces the reference end to end; validate.py passes."
