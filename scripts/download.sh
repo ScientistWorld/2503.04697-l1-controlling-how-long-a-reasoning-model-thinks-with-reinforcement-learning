@@ -1,49 +1,24 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download all models needed for this environment (idempotent; skips what exists).
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 21 GB
+# Estimated total download size: 21 GB  (three 1.5B checkpoints stored in float32)
 # Estimated disk usage after extraction: 21 GB
 #
-# This script writes all fetched artifacts to workspace-local paths so a
-# fresh clone can be prepared without relying on machine-specific caches.
-
+# The problem sets are committed: data/train_problems.jsonl (visible slice) and the
+# evaluator-owned files under eval/. LCPO training data ships with method/l1.
+#   l3lab/L1-Qwen-1.5B-Max            the paper's L1-Max (maximum-budget mode)
+#   l3lab/L1-Qwen-1.5B-Exact          the paper's L1-Exact (exact-length mode)
+#   agentica-org/DeepScaleR-1.5B-Preview  the base model LCPO starts from; also the base of the
+#                                     evaluator-owned baselines (prompt-only, S1 budget forcing)
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-mkdir -p data/downloads/aime2025
-
-if [ ! -s data/downloads/aime2025/aime2025-I.jsonl ]; then
-  curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-I.jsonl \
-    -o data/downloads/aime2025/aime2025-I.jsonl
-fi
-if [ ! -s data/downloads/aime2025/aime2025-II.jsonl ]; then
-  curl -L -f https://huggingface.co/datasets/opencompass/AIME2025/resolve/main/aime2025-II.jsonl \
-    -o data/downloads/aime2025/aime2025-II.jsonl
-fi
-python3 data/prepare_aime2025.py \
-  --data-dir data/downloads/aime2025 \
-  --output data/aime2025_eval.jsonl
-
-if [ ! -s data/downloads/L1-Qwen-1.5B-Max/model.safetensors.index.json ]; then
-  uv tool run --from huggingface-hub hf download l3lab/L1-Qwen-1.5B-Max \
-    --local-dir data/downloads/L1-Qwen-1.5B-Max
-fi
-
-if [ ! -s data/downloads/L1-Qwen-1.5B-Exact/model.safetensors.index.json ]; then
-  uv tool run --from huggingface-hub hf download l3lab/L1-Qwen-1.5B-Exact \
-    --local-dir data/downloads/L1-Qwen-1.5B-Exact
-fi
-
-if [ ! -s data/downloads/DeepScaleR-1.5B-Preview/model.safetensors.index.json ]; then
-  uv tool run --from huggingface-hub hf download agentica-org/DeepScaleR-1.5B-Preview \
-    --local-dir data/downloads/DeepScaleR-1.5B-Preview
-fi
+mkdir -p data/downloads
+fetch() {
+  local repo="$1" dir="$2"
+  if [ ! -s "data/downloads/$dir/config.json" ] || ! ls "data/downloads/$dir"/*.safetensors >/dev/null 2>&1; then
+    uv tool run --from huggingface-hub hf download "$repo" --local-dir "data/downloads/$dir"
+  fi
+}
+fetch l3lab/L1-Qwen-1.5B-Max L1-Qwen-1.5B-Max
+fetch l3lab/L1-Qwen-1.5B-Exact L1-Qwen-1.5B-Exact
+fetch agentica-org/DeepScaleR-1.5B-Preview DeepScaleR-1.5B-Preview

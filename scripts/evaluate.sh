@@ -1,30 +1,13 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point: scores every outputs/<name>/submission.json on the
+# visible development problems (eval/train/, same protocol as the held-out test) and writes
+# scoring/scores.json. Uses only code in eval/ (never method/). Needs a GPU for sampling.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
-set -e
-set -u
-
+# A method = a checkpoint (Qwen2-1.5B architecture, safetensors) + two prompt templates:
+#   outputs/<name>/submission.json
+#   {"max":   {"model": "<dir>", "prompt": "... {question} ... {budget} ..."},
+#    "exact": {"model": "<dir>", "prompt": "... {question} ... {budget} ..."}}
+set -euo pipefail
 cd "$(dirname "$0")/.."
-
 mkdir -p scoring
-
-python3 eval/score_length_control.py --input-dir outputs --output scoring/scores.json
+python3 eval/train/evaluate.py --output scoring/scores.json

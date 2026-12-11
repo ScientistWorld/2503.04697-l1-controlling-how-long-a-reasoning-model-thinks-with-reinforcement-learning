@@ -1,0 +1,439 @@
+{"id": "aime2024/06", "answers": ["540"]}
+{"id": "aime2024/03", "answers": ["116"]}
+{"id": "aime2024/15", "answers": ["073"]}
+{"id": "aime2024/07", "answers": ["197"]}
+{"id": "aime2024/01", "answers": ["025"]}
+{"id": "aime2024/22", "answers": ["127"]}
+{"id": "aime2024/10", "answers": ["371"]}
+{"id": "aime2024/26", "answers": ["023"]}
+{"id": "aime2024/04", "answers": ["104"]}
+{"id": "aime2024/25", "answers": ["601"]}
+{"id": "aime2025/I-14", "answers": ["60"]}
+{"id": "aime2025/I-12", "answers": ["510"]}
+{"id": "aime2025/II-04", "answers": ["106"]}
+{"id": "aime2025/II-15", "answers": ["240"]}
+{"id": "aime2025/II-08", "answers": ["610"]}
+{"id": "aime2025/I-09", "answers": ["62"]}
+{"id": "aime2025/II-13", "answers": ["248"]}
+{"id": "aime2025/I-07", "answers": ["821"]}
+{"id": "aime2025/I-08", "answers": ["77"]}
+{"id": "aime2025/II-12", "answers": ["19"]}
+{"id": "amc/072", "answers": ["18"]}
+{"id": "amc/002", "answers": ["81"]}
+{"id": "amc/018", "answers": ["841"]}
+{"id": "amc/035", "answers": ["47"]}
+{"id": "amc/025", "answers": ["5"]}
+{"id": "amc/008", "answers": ["-4"]}
+{"id": "amc/061", "answers": ["265"]}
+{"id": "amc/038", "answers": ["8"]}
+{"id": "amc/000", "answers": ["142"]}
+{"id": "amc/080", "answers": ["901"]}
+{"id": "amc/034", "answers": ["6"]}
+{"id": "amc/050", "answers": ["3"]}
+{"id": "amc/032", "answers": ["36"]}
+{"id": "amc/013", "answers": ["20"]}
+{"id": "amc/070", "answers": ["5"]}
+{"id": "amc/045", "answers": ["45"]}
+{"id": "amc/022", "answers": ["2"]}
+{"id": "amc/041", "answers": ["11"]}
+{"id": "amc/004", "answers": ["13"]}
+{"id": "amc/048", "answers": ["7"]}
+{"id": "amc/019", "answers": ["36"]}
+{"id": "amc/015", "answers": ["1296"]}
+{"id": "amc/017", "answers": ["6"]}
+{"id": "amc/039", "answers": ["5"]}
+{"id": "amc/033", "answers": ["5"]}
+{"id": "amc/023", "answers": ["2"]}
+{"id": "amc/081", "answers": ["144"]}
+{"id": "amc/027", "answers": ["76"]}
+{"id": "math500/test/algebra/435", "answers": ["25"]}
+{"id": "math500/test/intermediate_algebra/1572", "answers": ["5"]}
+{"id": "math500/test/counting_and_probability/10", "answers": ["4"]}
+{"id": "math500/test/number_theory/820", "answers": ["8"]}
+{"id": "math500/test/geometry/353", "answers": ["\\sqrt{5}"]}
+{"id": "math500/test/number_theory/22", "answers": ["2"]}
+{"id": "math500/test/prealgebra/572", "answers": ["0.15"]}
+{"id": "math500/test/intermediate_algebra/337", "answers": ["22"]}
+{"id": "math500/test/algebra/251", "answers": ["2"]}
+{"id": "math500/test/precalculus/145", "answers": ["\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}"]}
+{"id": "math500/test/prealgebra/1252", "answers": ["200"]}
+{"id": "math500/test/algebra/972", "answers": ["\\frac{11}{2}"]}
+{"id": "math500/test/number_theory/686", "answers": ["4"]}
+{"id": "math500/test/intermediate_algebra/1217", "answers": ["x^5 - x^4 + x^3 - x^2 + x - 1"]}
+{"id": "math500/test/geometry/221", "answers": ["30"]}
+{"id": "math500/test/prealgebra/1730", "answers": ["6"]}
+{"id": "math500/test/algebra/2626", "answers": ["\\$32,\\!348"]}
+{"id": "math500/test/algebra/351", "answers": ["2"]}
+{"id": "math500/test/algebra/101", "answers": ["x \\in [-2,7]"]}
+{"id": "math500/test/precalculus/819", "answers": ["\\text{(C)}"]}
+{"id": "math500/test/number_theory/488", "answers": ["58"]}
+{"id": "math500/test/number_theory/914", "answers": ["9"]}
+{"id": "math500/test/algebra/1332", "answers": ["9"]}
+{"id": "math500/test/intermediate_algebra/2022", "answers": ["64"]}
+{"id": "math500/test/geometry/183", "answers": ["145^\\circ"]}
+{"id": "math500/test/geometry/947", "answers": ["-\\frac{24}{25}"]}
+{"id": "math500/test/precalculus/1252", "answers": ["1"]}
+{"id": "math500/test/prealgebra/977", "answers": ["23"]}
+{"id": "math500/test/precalculus/625", "answers": ["\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}"]}
+{"id": "math500/test/intermediate_algebra/1992", "answers": ["(0,9) \\cup (9,36)"]}
+{"id": "math500/test/precalculus/441", "answers": ["30^\\circ"]}
+{"id": "math500/test/number_theory/1201", "answers": ["1"]}
+{"id": "math500/test/intermediate_algebra/90", "answers": ["898"]}
+{"id": "math500/test/number_theory/928", "answers": ["3"]}
+{"id": "math500/test/algebra/2476", "answers": ["10"]}
+{"id": "math500/test/geometry/547", "answers": ["54"]}
+{"id": "math500/test/intermediate_algebra/1123", "answers": ["\\frac{10}{11}"]}
+{"id": "math500/test/geometry/1097", "answers": ["63"]}
+{"id": "math500/test/intermediate_algebra/1014", "answers": ["50"]}
+{"id": "math500/test/precalculus/990", "answers": ["6 - 5i"]}
+{"id": "math500/test/intermediate_algebra/1994", "answers": ["p - q"]}
+{"id": "math500/test/geometry/347", "answers": ["76^\\circ"]}
+{"id": "math500/test/prealgebra/1840", "answers": ["78"]}
+{"id": "math500/test/algebra/1082", "answers": ["23"]}
+{"id": "math500/test/algebra/661", "answers": ["36"]}
+{"id": "math500/test/counting_and_probability/282", "answers": ["\\frac{1}{2}"]}
+{"id": "math500/test/prealgebra/914", "answers": ["75^\\circ"]}
+{"id": "math500/test/intermediate_algebra/1197", "answers": ["\\frac{3}{56}"]}
+{"id": "math500/test/prealgebra/1908", "answers": ["3"]}
+{"id": "math500/test/counting_and_probability/25149", "answers": ["63"]}
+{"id": "math500/test/intermediate_algebra/1102", "answers": ["-2,1"]}
+{"id": "math500/test/intermediate_algebra/1837", "answers": ["34"]}
+{"id": "math500/test/counting_and_probability/913", "answers": ["6"]}
+{"id": "math500/test/algebra/2735", "answers": ["\\frac{11+9a}{20}"]}
+{"id": "math500/test/precalculus/96", "answers": ["\\frac{7}{4}"]}
+{"id": "math500/test/precalculus/779", "answers": ["-2 + 7i"]}
+{"id": "math500/test/prealgebra/1139", "answers": ["4"]}
+{"id": "math500/test/precalculus/1313", "answers": ["46"]}
+{"id": "math500/test/precalculus/1172", "answers": ["7"]}
+{"id": "math500/test/precalculus/1133", "answers": ["3R^2"]}
+{"id": "math500/test/geometry/826", "answers": ["1\\frac{4}{5}"]}
+{"id": "math500/test/algebra/1275", "answers": ["\\frac{\\sqrt{3}}{3}"]}
+{"id": "math500/test/intermediate_algebra/128", "answers": ["\\text{even}"]}
+{"id": "math500/test/intermediate_algebra/1510", "answers": ["0"]}
+{"id": "math500/test/intermediate_algebra/1350", "answers": ["14"]}
+{"id": "math500/test/number_theory/1002", "answers": ["1440"]}
+{"id": "math500/test/prealgebra/1924", "answers": ["2k+2"]}
+{"id": "math500/test/algebra/2427", "answers": ["10"]}
+{"id": "math500/test/geometry/627", "answers": ["17"]}
+{"id": "math500/test/prealgebra/2057", "answers": ["90"]}
+{"id": "math500/test/prealgebra/1114", "answers": ["15\\mbox{ cm}^2"]}
+{"id": "math500/test/geometry/254", "answers": ["3"]}
+{"id": "math500/test/number_theory/156", "answers": ["13"]}
+{"id": "math500/test/prealgebra/1227", "answers": ["60"]}
+{"id": "math500/test/algebra/529", "answers": ["81"]}
+{"id": "math500/test/algebra/2551", "answers": ["10"]}
+{"id": "math500/test/number_theory/239", "answers": ["2"]}
+{"id": "math500/test/precalculus/1281", "answers": ["11 \\sqrt{5} + 11"]}
+{"id": "math500/test/algebra/1214", "answers": ["1"]}
+{"id": "math500/test/counting_and_probability/1114", "answers": ["\\frac{11}{36}"]}
+{"id": "math500/test/prealgebra/1251", "answers": ["8"]}
+{"id": "math500/test/precalculus/986", "answers": ["144"]}
+{"id": "math500/test/algebra/1787", "answers": ["8"]}
+{"id": "math500/test/algebra/1143", "answers": ["17"]}
+{"id": "math500/test/algebra/1837", "answers": ["5"]}
+{"id": "math500/test/intermediate_algebra/345", "answers": ["504"]}
+{"id": "math500/test/counting_and_probability/731", "answers": ["\\frac{1}{2}"]}
+{"id": "math500/test/intermediate_algebra/1247", "answers": ["-256"]}
+{"id": "math500/test/intermediate_algebra/1555", "answers": ["12"]}
+{"id": "math500/test/precalculus/927", "answers": ["90^\\circ"]}
+{"id": "math500/test/geometry/1108", "answers": ["(2,4)"]}
+{"id": "math500/test/algebra/2570", "answers": ["2107"]}
+{"id": "math500/test/algebra/346", "answers": ["7"]}
+{"id": "math500/test/prealgebra/1044", "answers": ["5.4 \\text{ cents}"]}
+{"id": "math500/test/precalculus/768", "answers": ["3 \\pm 2 \\sqrt{2}"]}
+{"id": "math500/test/algebra/733", "answers": ["6"]}
+{"id": "math500/test/geometry/283", "answers": ["8"]}
+{"id": "math500/test/algebra/2214", "answers": ["4"]}
+{"id": "math500/test/prealgebra/1747", "answers": ["1"]}
+{"id": "math500/test/number_theory/483", "answers": ["3"]}
+{"id": "math500/test/counting_and_probability/23957", "answers": ["210"]}
+{"id": "math500/test/number_theory/466", "answers": ["1"]}
+{"id": "math500/test/number_theory/368", "answers": ["4343_6"]}
+{"id": "math500/test/algebra/1425", "answers": ["2"]}
+{"id": "math500/test/counting_and_probability/159", "answers": ["28800"]}
+{"id": "math500/test/number_theory/737", "answers": ["284"]}
+{"id": "math500/test/number_theory/1257", "answers": ["204_5"]}
+{"id": "math500/test/intermediate_algebra/956", "answers": ["(6,31,-1)"]}
+{"id": "math500/test/prealgebra/1865", "answers": ["12"]}
+{"id": "math500/test/intermediate_algebra/1168", "answers": ["16"]}
+{"id": "math500/test/algebra/187", "answers": ["3"]}
+{"id": "math500/test/intermediate_algebra/1407", "answers": ["6"]}
+{"id": "math500/test/algebra/2058", "answers": ["13"]}
+{"id": "math500/test/algebra/1078", "answers": ["(-\\sqrt{3}, \\sqrt{3})"]}
+{"id": "math500/test/number_theory/1055", "answers": ["203"]}
+{"id": "math500/test/geometry/561", "answers": ["\\frac{7}{2}"]}
+{"id": "math500/test/algebra/2680", "answers": ["5r^5"]}
+{"id": "math500/test/algebra/1553", "answers": ["3"]}
+{"id": "math500/test/algebra/1457", "answers": ["-120"]}
+{"id": "math500/test/intermediate_algebra/1779", "answers": ["15"]}
+{"id": "math500/test/number_theory/598", "answers": [".0000672"]}
+{"id": "math500/test/intermediate_algebra/2015", "answers": ["\\{1\\pm\\sqrt{5},-2\\}"]}
+{"id": "math500/test/prealgebra/1640", "answers": ["32"]}
+{"id": "math500/test/counting_and_probability/737", "answers": ["58,500"]}
+{"id": "math500/test/precalculus/323", "answers": ["y = 2x + 3"]}
+{"id": "math500/test/algebra/907", "answers": ["2"]}
+{"id": "math500/test/number_theory/132", "answers": ["0"]}
+{"id": "math500/test/algebra/1578", "answers": ["10"]}
+{"id": "math500/test/algebra/2584", "answers": ["\\frac{14}{3}"]}
+{"id": "math500/test/number_theory/521", "answers": ["18"]}
+{"id": "math500/test/intermediate_algebra/199", "answers": ["x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1"]}
+{"id": "math500/test/intermediate_algebra/1166", "answers": ["100"]}
+{"id": "math500/test/algebra/2193", "answers": ["x=5"]}
+{"id": "math500/test/prealgebra/1807", "answers": ["120"]}
+{"id": "math500/test/algebra/2470", "answers": ["137 \\frac{1}{2}"]}
+{"id": "math500/test/algebra/2743", "answers": ["29"]}
+{"id": "math500/test/counting_and_probability/230", "answers": ["\\frac{2}{21}"]}
+{"id": "math500/test/prealgebra/1187", "answers": ["21"]}
+{"id": "math500/test/precalculus/1201", "answers": ["11"]}
+{"id": "math500/test/prealgebra/1622", "answers": ["42"]}
+{"id": "math500/test/prealgebra/1761", "answers": ["\\frac{3}{2}"]}
+{"id": "math500/test/algebra/634", "answers": ["4"]}
+{"id": "math500/test/prealgebra/1743", "answers": ["3"]}
+{"id": "math500/test/prealgebra/1907", "answers": ["17"]}
+{"id": "math500/test/intermediate_algebra/1410", "answers": ["\\frac65"]}
+{"id": "math500/test/prealgebra/1388", "answers": ["83"]}
+{"id": "math500/test/algebra/1960", "answers": ["9"]}
+{"id": "math500/test/algebra/1282", "answers": ["11"]}
+{"id": "math500/test/algebra/2789", "answers": ["47"]}
+{"id": "math500/test/counting_and_probability/51", "answers": ["\\frac{13}{18}"]}
+{"id": "math500/test/algebra/170", "answers": ["11"]}
+{"id": "math500/test/intermediate_algebra/190", "answers": ["2"]}
+{"id": "math500/test/counting_and_probability/181", "answers": ["19"]}
+{"id": "math500/test/algebra/518", "answers": ["\\frac 34"]}
+{"id": "math500/test/prealgebra/846", "answers": ["84"]}
+{"id": "math500/test/intermediate_algebra/1422", "answers": ["4"]}
+{"id": "math500/test/algebra/2257", "answers": ["\\frac9{19}"]}
+{"id": "math500/test/precalculus/742", "answers": ["\\frac{9}{100}"]}
+{"id": "math500/test/precalculus/43", "answers": ["(15,-29)"]}
+{"id": "math500/test/precalculus/24313", "answers": ["\\cot x"]}
+{"id": "math500/test/number_theory/1065", "answers": ["17"]}
+{"id": "math500/test/number_theory/572", "answers": ["9"]}
+{"id": "math500/test/geometry/843", "answers": ["6\\sqrt{2}"]}
+{"id": "math500/test/geometry/711", "answers": ["1+2\\sqrt{3}"]}
+{"id": "math500/test/prealgebra/1203", "answers": ["\\$36"]}
+{"id": "math500/test/algebra/297", "answers": ["1736"]}
+{"id": "olympiadbench/2797", "answers": ["95"]}
+{"id": "olympiadbench/1866", "answers": ["6"]}
+{"id": "olympiadbench/1940", "answers": ["$f(x)=x$,$f(x)=2-x$"]}
+{"id": "olympiadbench/3084", "answers": ["4096"]}
+{"id": "olympiadbench/2151", "answers": ["$\\lfloor\\frac{2 n-1}{5}\\rfloor$"]}
+{"id": "olympiadbench/1645", "answers": ["0"]}
+{"id": "olympiadbench/2733", "answers": ["63"]}
+{"id": "olympiadbench/2986", "answers": ["101"]}
+{"id": "olympiadbench/2830", "answers": ["8"]}
+{"id": "olympiadbench/2507", "answers": ["60"]}
+{"id": "olympiadbench/2343", "answers": ["26"]}
+{"id": "olympiadbench/1723", "answers": ["$M=2^{N-2}+1$"]}
+{"id": "olympiadbench/2341", "answers": ["17.5%"]}
+{"id": "olympiadbench/2789", "answers": ["$\\frac{\\sqrt{3}}{32}$"]}
+{"id": "olympiadbench/1970", "answers": ["$(-\\infty, 0) \\cup\\{1\\}$."]}
+{"id": "olympiadbench/2668", "answers": ["60"]}
+{"id": "olympiadbench/2607", "answers": ["136"]}
+{"id": "olympiadbench/2481", "answers": ["$\\frac{11}{32}$"]}
+{"id": "olympiadbench/2391", "answers": ["5,15"]}
+{"id": "olympiadbench/2268", "answers": ["5,1"]}
+{"id": "olympiadbench/2649", "answers": ["$2 \\sqrt{2}$"]}
+{"id": "olympiadbench/2863", "answers": ["$352146,362145,452136,562134$"]}
+{"id": "olympiadbench/2684", "answers": ["27,54,108,135,189,216,270,297,351,378"]}
+{"id": "olympiadbench/2500", "answers": ["$-\\frac{3}{2}$"]}
+{"id": "olympiadbench/2901", "answers": ["19"]}
+{"id": "olympiadbench/2524", "answers": ["$2^{-2 / 3}$, $8$"]}
+{"id": "olympiadbench/2421", "answers": ["-5,7"]}
+{"id": "olympiadbench/2718", "answers": ["5"]}
+{"id": "olympiadbench/2708", "answers": ["12"]}
+{"id": "olympiadbench/2707", "answers": ["120"]}
+{"id": "olympiadbench/3085", "answers": ["70"]}
+{"id": "olympiadbench/3020", "answers": ["1"]}
+{"id": "olympiadbench/2035", "answers": ["$\\frac{8}{\\sqrt[3]{7}}$"]}
+{"id": "olympiadbench/2904", "answers": ["3750"]}
+{"id": "olympiadbench/2907", "answers": ["80"]}
+{"id": "olympiadbench/3010", "answers": ["12"]}
+{"id": "olympiadbench/2371", "answers": ["$g(x)=x^2-2x+2$"]}
+{"id": "olympiadbench/2646", "answers": ["10"]}
+{"id": "olympiadbench/2599", "answers": ["$\\frac{9}{25}$"]}
+{"id": "olympiadbench/2338", "answers": ["$-1$,$2$,$-2$"]}
+{"id": "olympiadbench/2171", "answers": ["$f(x)=x,f(x)=-x$"]}
+{"id": "olympiadbench/2040", "answers": ["$k\\left(4 k^{2}+k-1\\right) / 2$"]}
+{"id": "olympiadbench/2701", "answers": ["$1/3$"]}
+{"id": "olympiadbench/2482", "answers": ["3"]}
+{"id": "olympiadbench/2359", "answers": ["4.25"]}
+{"id": "olympiadbench/2328", "answers": ["$-\\frac{30}{17}$"]}
+{"id": "olympiadbench/3017", "answers": ["56"]}
+{"id": "olympiadbench/2330", "answers": ["(1,-4,-2),(3,2,3),(13,2,-2)"]}
+{"id": "olympiadbench/2775", "answers": ["21"]}
+{"id": "olympiadbench/2204", "answers": ["$\\frac{n(n+1)}{2}$"]}
+{"id": "olympiadbench/2962", "answers": ["0"]}
+{"id": "olympiadbench/2790", "answers": ["162"]}
+{"id": "olympiadbench/3075", "answers": ["$18 \\sqrt{6}$"]}
+{"id": "olympiadbench/2956", "answers": ["$\\frac{\\sqrt{2}}{3}$"]}
+{"id": "olympiadbench/2198", "answers": ["$2^{n}-n-1$"]}
+{"id": "olympiadbench/1659", "answers": ["$f(x)=2 x$"]}
+{"id": "olympiadbench/2893", "answers": ["10"]}
+{"id": "olympiadbench/2725", "answers": ["$\\frac{67 \\pi}{3}$"]}
+{"id": "olympiadbench/2989", "answers": ["67"]}
+{"id": "olympiadbench/3040", "answers": ["$\\frac{27}{106}$"]}
+{"id": "olympiadbench/2832", "answers": ["6"]}
+{"id": "olympiadbench/2992", "answers": ["3"]}
+{"id": "olympiadbench/2333", "answers": ["$\\frac{1-p^{2}}{3}$"]}
+{"id": "olympiadbench/2739", "answers": ["508"]}
+{"id": "olympiadbench/2636", "answers": ["2916"]}
+{"id": "olympiadbench/2974", "answers": ["30"]}
+{"id": "olympiadbench/2520", "answers": ["3125"]}
+{"id": "olympiadbench/3016", "answers": ["29"]}
+{"id": "olympiadbench/2796", "answers": ["146"]}
+{"id": "olympiadbench/2817", "answers": ["$44^{\\circ}$"]}
+{"id": "olympiadbench/2577", "answers": ["3"]}
+{"id": "olympiadbench/2012", "answers": ["2500,7500"]}
+{"id": "olympiadbench/2834", "answers": ["$\\sqrt{26}$"]}
+{"id": "olympiadbench/2355", "answers": ["$\\frac{2}{9}$"]}
+{"id": "olympiadbench/2821", "answers": ["81"]}
+{"id": "olympiadbench/1766", "answers": ["$(0,2),(0,-2),(4,23),(4,-23)$"]}
+{"id": "olympiadbench/2082", "answers": ["1"]}
+{"id": "olympiadbench/2346", "answers": ["$10^{100}$,$10^{1 / 100}$"]}
+{"id": "olympiadbench/3007", "answers": ["976"]}
+{"id": "olympiadbench/2788", "answers": ["32"]}
+{"id": "olympiadbench/3026", "answers": ["400"]}
+{"id": "olympiadbench/2919", "answers": ["$4-2 \\sqrt{3}$"]}
+{"id": "olympiadbench/2265", "answers": ["(6,5)"]}
+{"id": "olympiadbench/2243", "answers": ["(-\\infty,-5)"]}
+{"id": "olympiadbench/1953", "answers": ["$\\sqrt{2}$"]}
+{"id": "olympiadbench/3009", "answers": ["216"]}
+{"id": "olympiadbench/2555", "answers": ["$\\frac{7}{15}$"]}
+{"id": "olympiadbench/2336", "answers": ["(1,7,103, 105), (3, 5, 101, 107)"]}
+{"id": "olympiadbench/2321", "answers": ["623"]}
+{"id": "olympiadbench/2501", "answers": ["$x=\\frac{1}{6} \\pi+\\pi k, \\frac{1}{3} \\pi+\\pi k, \\frac{2}{3} \\pi+\\pi k, \\frac{5}{6} \\pi+\\pi k$"]}
+{"id": "olympiadbench/2552", "answers": ["3"]}
+{"id": "olympiadbench/2419", "answers": ["$166$"]}
+{"id": "olympiadbench/2984", "answers": ["$\\frac{1}{16}$"]}
+{"id": "olympiadbench/1964", "answers": ["$k \\geqslant 2$"]}
+{"id": "olympiadbench/2794", "answers": ["$\\frac{50}{37}$"]}
+{"id": "olympiadbench/2276", "answers": ["$8 \\%$"]}
+{"id": "olympiadbench/2667", "answers": ["13"]}
+{"id": "olympiadbench/2463", "answers": ["11"]}
+{"id": "olympiadbench/3036", "answers": ["$\\frac{4}{17}$"]}
+{"id": "olympiadbench/3043", "answers": ["$548 \\pi$"]}
+{"id": "olympiadbench/2917", "answers": ["990"]}
+{"id": "olympiadbench/2126", "answers": ["180180"]}
+{"id": "olympiadbench/1945", "answers": ["3024"]}
+{"id": "olympiadbench/2602", "answers": ["667"]}
+{"id": "olympiadbench/2858", "answers": ["4"]}
+{"id": "olympiadbench/1969", "answers": ["$f(n) = 2 n+1007$"]}
+{"id": "olympiadbench/2720", "answers": ["0"]}
+{"id": "olympiadbench/2458", "answers": ["$-\\frac{4}{5}$"]}
+{"id": "olympiadbench/2453", "answers": ["8,32,44,68,80"]}
+{"id": "olympiadbench/3097", "answers": ["9.5"]}
+{"id": "olympiadbench/2648", "answers": ["1"]}
+{"id": "olympiadbench/2380", "answers": ["$4^{\\circ}$"]}
+{"id": "olympiadbench/2760", "answers": ["$\\frac{17}{145}$"]}
+{"id": "olympiadbench/2950", "answers": ["$(-6,6)$, $(2,6)$"]}
+{"id": "olympiadbench/2322", "answers": ["40"]}
+{"id": "olympiadbench/2045", "answers": ["$t(0,4]$"]}
+{"id": "olympiadbench/2765", "answers": ["$25 \\sqrt{3}$"]}
+{"id": "olympiadbench/2955", "answers": ["3851"]}
+{"id": "olympiadbench/1675", "answers": ["$k=1$"]}
+{"id": "olympiadbench/2952", "answers": ["100337"]}
+{"id": "olympiadbench/1874", "answers": ["8"]}
+{"id": "olympiadbench/2565", "answers": ["$\\frac{a b}{2}$"]}
+{"id": "olympiadbench/2286", "answers": ["20"]}
+{"id": "olympiadbench/2900", "answers": ["3"]}
+{"id": "olympiadbench/2861", "answers": ["$(312,123,231)$"]}
+{"id": "olympiadbench/2410", "answers": ["$[\\frac{1}{2}, 8]$"]}
+{"id": "olympiadbench/2249", "answers": ["$\\frac{2}{5}$"]}
+{"id": "olympiadbench/3099", "answers": ["10"]}
+{"id": "olympiadbench/1882", "answers": ["$n^{2}-n+1$"]}
+{"id": "olympiadbench/2539", "answers": ["$64,\\frac{1}{4}$"]}
+{"id": "olympiadbench/2978", "answers": ["$\\frac{9}{32}$"]}
+{"id": "olympiadbench/2740", "answers": ["$5 \\sqrt{10}$"]}
+{"id": "olympiadbench/2963", "answers": ["3"]}
+{"id": "olympiadbench/1968", "answers": ["2"]}
+{"id": "olympiadbench/2153", "answers": ["4022"]}
+{"id": "olympiadbench/3041", "answers": ["$-\\frac{32}{9}$"]}
+{"id": "olympiadbench/2766", "answers": ["12"]}
+{"id": "olympiadbench/2976", "answers": ["132"]}
+{"id": "olympiadbench/3094", "answers": ["414"]}
+{"id": "olympiadbench/2732", "answers": ["114"]}
+{"id": "olympiadbench/2783", "answers": ["4"]}
+{"id": "olympiadbench/3037", "answers": ["40"]}
+{"id": "olympiadbench/2782", "answers": ["16"]}
+{"id": "olympiadbench/2545", "answers": ["20"]}
+{"id": "olympiadbench/1930", "answers": ["$(1,2,3),(1,3,2),(2,1,3),(2,3,1),(3,1,2),(3,2,1)$"]}
+{"id": "olympiadbench/2292", "answers": ["$(3,2),(-3,2),(3,-2),(-3,-2)$"]}
+{"id": "olympiadbench/1847", "answers": ["1"]}
+{"id": "olympiadbench/3013", "answers": ["$\\frac{66}{7}$"]}
+{"id": "olympiadbench/2831", "answers": ["20"]}
+{"id": "olympiadbench/2260", "answers": ["4085"]}
+{"id": "olympiadbench/2345", "answers": ["4027"]}
+{"id": "olympiadbench/1789", "answers": ["$\\frac{100!}{2^{50}}$"]}
+{"id": "olympiadbench/2643", "answers": ["3432"]}
+{"id": "olympiadbench/2651", "answers": ["8"]}
+{"id": "olympiadbench/3004", "answers": ["0"]}
+{"id": "olympiadbench/2298", "answers": ["$(-\\sqrt{11},-2)\\cup (\\sqrt{11},9)$"]}
+{"id": "olympiadbench/2957", "answers": ["529"]}
+{"id": "olympiadbench/3086", "answers": ["11"]}
+{"id": "olympiadbench/2475", "answers": ["5"]}
+{"id": "olympiadbench/2443", "answers": ["11,19,37,73"]}
+{"id": "olympiadbench/2770", "answers": ["17"]}
+{"id": "olympiadbench/1879", "answers": ["$f(x)=x+1$"]}
+{"id": "olympiadbench/2680", "answers": ["81"]}
+{"id": "olympiadbench/2275", "answers": ["1002001"]}
+{"id": "olympiadbench/2442", "answers": ["-900"]}
+{"id": "olympiadbench/2506", "answers": ["$\\frac{7}{5}$"]}
+{"id": "olympiadbench/1988", "answers": ["$(n-2) 2^{n}+1$"]}
+{"id": "olympiadbench/2408", "answers": ["417"]}
+{"id": "olympiadbench/2975", "answers": ["630"]}
+{"id": "olympiadbench/2799", "answers": ["37"]}
+{"id": "olympiadbench/2926", "answers": ["35"]}
+{"id": "olympiadbench/3044", "answers": ["41"]}
+{"id": "olympiadbench/1695", "answers": ["$\\frac{3 m}{2}-1$"]}
+{"id": "olympiadbench/3087", "answers": ["$\\frac{5}{4}$"]}
+{"id": "olympiadbench/1834", "answers": ["3"]}
+{"id": "olympiadbench/3034", "answers": ["6455"]}
+{"id": "olympiadbench/2238", "answers": ["-1,0,1"]}
+{"id": "olympiadbench/1843", "answers": ["2016"]}
+{"id": "olympiadbench/2280", "answers": ["48"]}
+{"id": "olympiadbench/2415", "answers": ["$p(x)=\\frac{(x-1)(x-2)}{6}$"]}
+{"id": "olympiadbench/2600", "answers": ["20"]}
+{"id": "olympiadbench/2847", "answers": ["7"]}
+{"id": "olympiadbench/2780", "answers": ["$\\frac{7}{8}$"]}
+{"id": "olympiadbench/2459", "answers": ["$f(x)=x+22$"]}
+{"id": "olympiadbench/2898", "answers": ["2"]}
+{"id": "olympiadbench/2746", "answers": ["$\\frac{1}{6084}$"]}
+{"id": "olympiadbench/2987", "answers": ["$3-\\sqrt{2}$"]}
+{"id": "olympiadbench/3047", "answers": ["5"]}
+{"id": "olympiadbench/2177", "answers": ["$k=3$"]}
+{"id": "olympiadbench/2888", "answers": ["$2 \\sqrt{10}$"]}
+{"id": "olympiadbench/2706", "answers": ["$\\frac{9 \\sqrt{3}}{20}$"]}
+{"id": "olympiadbench/2247", "answers": ["13"]}
+{"id": "olympiadbench/2721", "answers": ["15"]}
+{"id": "olympiadbench/1883", "answers": ["$\\lceil n / 2\\rceil+1$"]}
+{"id": "olympiadbench/2761", "answers": ["65"]}
+{"id": "olympiadbench/2239", "answers": ["3"]}
+{"id": "olympiadbench/1782", "answers": ["$m_{\\max }=n^{2}-n-1$"]}
+{"id": "olympiadbench/3081", "answers": ["$\\frac{5 \\pi}{4} \\sqrt{17}$"]}
+{"id": "olympiadbench/2580", "answers": ["13"]}
+{"id": "olympiadbench/2798", "answers": ["75"]}
+{"id": "olympiadbench/2913", "answers": ["13"]}
+{"id": "olympiadbench/2479", "answers": ["$45^{\\circ}$"]}
+{"id": "olympiadbench/3048", "answers": ["17"]}
+{"id": "olympiadbench/2021", "answers": ["1344"]}
+{"id": "olympiadbench/2742", "answers": ["46760"]}
+{"id": "olympiadbench/3019", "answers": ["39"]}
+{"id": "olympiadbench/1818", "answers": ["$\\frac{n(n+1)(2 n+1)}{6}$"]}
+{"id": "olympiadbench/1915", "answers": ["$k=n+1$"]}
+{"id": "olympiadbench/1664", "answers": ["$69$,$84$"]}
+{"id": "olympiadbench/2715", "answers": ["-21"]}
+{"id": "olympiadbench/2771", "answers": ["$\\sqrt{2}-1$,$\\frac{3-\\sqrt{2}}{7}$"]}
+{"id": "olympiadbench/2317", "answers": ["-3,0"]}
+{"id": "olympiadbench/2531", "answers": ["7"]}
+{"id": "olympiadbench/2921", "answers": ["6248"]}
+{"id": "olympiadbench/2614", "answers": ["136"]}
+{"id": "olympiadbench/2644", "answers": ["$\\frac{45}{2}$"]}
+{"id": "olympiadbench/3030", "answers": ["20"]}
+{"id": "olympiadbench/2994", "answers": ["3"]}
+{"id": "olympiadbench/1810", "answers": ["$-(n-1) / 2$"]}
+{"id": "olympiadbench/2736", "answers": ["$\\frac{14}{5}$"]}
+{"id": "olympiadbench/2257", "answers": ["4090"]}
+{"id": "olympiadbench/2759", "answers": ["-2019"]}
+{"id": "olympiadbench/2846", "answers": ["79"]}
+{"id": "olympiadbench/2980", "answers": ["$\\frac{41}{5}$"]}
+{"id": "olympiadbench/2859", "answers": ["12"]}

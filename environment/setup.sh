@@ -13,20 +13,26 @@
 # it will be lost and all subsequent jobs will fail.
 # Use: uv pip install --system <packages>
 # Do NOT create a venv (python -m venv, virtualenv, etc.).
+#
+# The evaluators sample every submitted checkpoint with vLLM, so the stack is pinned to a
+# mutually compatible set (resolved for the container's Python 3.10):
+#   vllm 0.8.5.post1 -> torch 2.6.0 (CUDA 12.4 wheels), transformers 4.51.3.
+# pylatexenc + sympy are needed by the math answer grader.
 
 set -e
 
-uv pip install --system --index-url https://download.pytorch.org/whl/cu121 torch
-
 uv pip install --system \
-  transformers \
+  "vllm==0.8.5.post1" \
+  "torch==2.6.0" \
+  "transformers==4.51.3" \
   accelerate \
   safetensors \
   huggingface-hub \
   pandas \
   pyarrow \
   numpy \
-  sympy \
+  "sympy==1.13.1" \
+  pylatexenc \
   datasets \
   hydra-core \
   omegaconf \

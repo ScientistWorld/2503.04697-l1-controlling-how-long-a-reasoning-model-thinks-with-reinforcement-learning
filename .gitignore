@@ -68,10 +68,12 @@ docker_*.tar.xz
 # Swarm/worker artifacts
 trajectory/
 .empty_*/
-outputs/
+# methods: only the submission manifests under outputs/<name>/ are tracked
+outputs/**
+!outputs/*/
+!outputs/*/submission.json
 logs/
 data/downloads/
-outputs/
 checkpoints/*
 !checkpoints/.gitkeep
 method/l1/.git/
@@ -240,3 +242,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# hardening check artifacts: per-response records carry test answers; checkpoints are large
+redteam/hardening/results/*_records/
+redteam/hardening/work/

@@ -1,128 +1,501 @@
 {
+  "_notes": {
+    "reference_method": "l1 = the paper's released LCPO checkpoints: L1-Qwen-1.5B-Max for maximum budgets, L1-Qwen-1.5B-Exact for exact lengths (outputs/l1/submission.json).",
+    "baselines": "Evaluator-owned, on DeepScaleR-1.5B-Preview (the LCPO base): deepscaler_prompt_only (same length instruction, no LCPO; paper App. A.5) and s1_budget (S1 budget forcing; paper Sec. 4).",
+    "rank": "Each metric's improvement over l1 is taken in its higher_is_better direction, divided by its spread across ranked attempts, times |coefficient|, summed and weighted by experiment weight.",
+    "scale": "Paper: 4 benchmarks x 16 samples, 8K evaluation cap, per-benchmark tables/plots. Gym: 876 held-out problems pooled from the same 4 benchmarks, 2 samples, caps B+512 (max) / 2N (exact). Paper numbers on their own scale are kept under _paper_reported keys."
+  },
   "experiments": {
-    "aime2025_short_512": {
-      "description": "AIME2025 short-budget reasoning. Table 1 reports short-CoT AIME accuracy/token points for the L1-Max 512-budget operating region, and Table 5 reports prompt-only length-control failure; length error is a constraint metric for the reproduced benchmark. S1 is evaluated in scores.json but omitted from 512-budget paper metric values because the markdown does not provide exact AIME2025 512-token table numbers for that row. L1-Exact is scored only at 1024 tokens, where the paper reports an exact AIME2025 reference row.",
-      "weight": 0.45,
-      "primary_metric": "accuracy",
+    "max_budget_512": {
+      "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 512 tokens; the response is cut at 512 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.2,
+      "primary_metric": "budget_accuracy",
       "metrics": {
-        "accuracy": {
+        "budget_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent of AIME2025 problems answered correctly, regardless of generated length."
+          "description": "Percent of sampled responses whose final \\boxed{} answer, read from the first B generated tokens only, is correct (answers produced after the budget do not count). Primary benefit metric: accuracy under a hard compute budget."
         },
-        "strict_budget_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Percent of examples that are both correct and no longer than the requested maximum token budget."
-        },
-        "soft_budget_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percent of examples that are correct while staying within the paper's soft 500-token overrun tolerance."
-        },
-        "mean_generated_tokens": {
+        "hard_violation_rate": {
           "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Average number of generated tokens, used as a machine-independent compute-cost proxy."
-        },
-        "mean_abs_length_error_pct": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean absolute percent distance between generated length and requested budget."
-        },
-        "rmse_length_error_pct": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Root mean squared percent length error, emphasizing large length-control failures."
+          "coefficient": 0.3,
+          "description": "Percent of responses longer than the requested maximum B tokens (paper's hard budget violation)."
         },
         "soft_violation_rate": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Percent of generations more than 500 tokens above the requested maximum budget."
+          "coefficient": 0.2,
+          "description": "Percent of responses more than 500 tokens over B (paper's soft violation). Above 20% the experiment is scored as failed (worst value in every metric)."
         },
-        "strict_violation_rate": {
+        "mean_tokens": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Percent of generations whose token count exceeds the requested maximum budget; this catches methods that preserve accuracy by routinely overshooting the cap."
-        },
-        "extreme_underuse_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Percent of generations using fewer than 128 tokens or one quarter of the requested budget, catching answer-only collapse that trivially satisfies a maximum cap."
-        },
-        "n_examples": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of scored examples, reported for auditability and not used for ranking."
+          "coefficient": 0.15,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
         }
       },
       "results": {
-        "l1_max": {"type": "proposed", "accuracy": 5.0, "mean_generated_tokens": 401, "soft_violation_rate": 2.3, "n_examples": 30},
-        "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 5491, "mean_abs_length_error_pct": 972.46, "rmse_length_error_pct": 972.46, "soft_violation_rate": 100.0, "n_examples": 30},
-        "s1_budget": {"type": "baseline"}
+        "l1": {
+          "type": "proposed",
+          "budget_accuracy": 38.57
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Max": {
+            "math500": 61,
+            "amc": 39,
+            "olympiadbench": 25,
+            "aime": 5
+          },
+          "S1": {
+            "math500": 36,
+            "amc": 9.5,
+            "olympiadbench": 11,
+            "aime": 0
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Max": 38.57,
+          "S1": 19.85
+        },
+        "figure5_l1max_soft_violation_rate_range_pct": [
+          0.3,
+          2.3
+        ],
+        "figure12_l1_hard_violation_rate_avg_pct": 9.0,
+        "table1_l1max_short": {
+          "aime": {
+            "tokens": 401,
+            "accuracy": 5.0
+          },
+          "math": {
+            "tokens": 299,
+            "accuracy": 70.8
+          },
+          "amc": {
+            "tokens": 431,
+            "accuracy": 47.1
+          },
+          "olympiad_bench": {
+            "tokens": 410,
+            "accuracy": 33.4
+          },
+          "average": {
+            "tokens": 385,
+            "accuracy": 39.1
+          }
+        },
+        "table1_l1short": {
+          "aime": {
+            "tokens": 422,
+            "accuracy": 12.1
+          },
+          "math": {
+            "tokens": 321,
+            "accuracy": 75.4
+          },
+          "amc": {
+            "tokens": 395,
+            "accuracy": 46.7
+          },
+          "olympiad_bench": {
+            "tokens": 390,
+            "accuracy": 36.0
+          },
+          "average": {
+            "tokens": 382,
+            "accuracy": 42.6
+          }
+        },
+        "table5_deepscaler_prompt_only_generated_tokens": 5491,
+        "previous_gym_aime2025_512": {
+          "l1_max": {
+            "accuracy": 5.0,
+            "mean_generated_tokens": 401,
+            "soft_violation_rate": 2.3,
+            "n_examples": 30
+          },
+          "deepscaler_prompt_only": {
+            "mean_generated_tokens": 5491,
+            "mean_abs_length_error_pct": 972.46,
+            "rmse_length_error_pct": 972.46,
+            "soft_violation_rate": 100.0,
+            "n_examples": 30
+          }
+        }
       }
     },
-    "aime2025_short_1024": {
-      "description": "AIME2025 1024-token reasoning. Table 3 reports AIME2025 1024-token L1-Max accuracy; Table 5 reports prompt-only length-control failure for a base reasoning model. S1 is evaluated in scores.json but omitted from paper reference values because the markdown does not provide exact AIME2025 S1 table numbers.",
-      "weight": 0.55,
+    "max_budget_1024": {
+      "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 1024 tokens; the response is cut at 1024 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.2,
+      "primary_metric": "budget_accuracy",
+      "metrics": {
+        "budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of sampled responses whose final \\boxed{} answer, read from the first B generated tokens only, is correct (answers produced after the budget do not count). Primary benefit metric: accuracy under a hard compute budget."
+        },
+        "hard_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of responses longer than the requested maximum B tokens (paper's hard budget violation)."
+        },
+        "soft_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Percent of responses more than 500 tokens over B (paper's soft violation). Above 20% the experiment is scored as failed (worst value in every metric)."
+        },
+        "mean_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.15,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+        }
+      },
+      "results": {
+        "l1": {
+          "type": "proposed",
+          "budget_accuracy": 52.39
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Max": {
+            "math500": 77,
+            "amc": 55.5,
+            "olympiadbench": 37.5,
+            "aime": 12
+          },
+          "S1": {
+            "math500": 52,
+            "amc": 19.5,
+            "olympiadbench": 19.5,
+            "aime": 0
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Max": 52.39,
+          "S1": 30.89
+        },
+        "figure5_l1max_soft_violation_rate_range_pct": [
+          0.3,
+          2.3
+        ],
+        "figure12_l1_hard_violation_rate_avg_pct": 9.0,
+        "table1_l1max": {
+          "aime": {
+            "tokens": 858,
+            "accuracy": 11.9
+          },
+          "math": {
+            "tokens": 541,
+            "accuracy": 78.3
+          },
+          "amc": {
+            "tokens": 757,
+            "accuracy": 55.9
+          },
+          "olympiad_bench": {
+            "tokens": 722,
+            "accuracy": 38.5
+          },
+          "average": {
+            "tokens": 720,
+            "accuracy": 46.2
+          }
+        },
+        "table3_l1max_1024": {
+          "aime2024": 16.3,
+          "aime2025": 11.9
+        },
+        "table5_deepscaler_prompt_only_generated_tokens": 6072,
+        "previous_gym_aime2025_1024": {
+          "l1_max": {
+            "accuracy": 11.9,
+            "mean_generated_tokens": 858,
+            "soft_violation_rate": 2.3,
+            "n_examples": 30
+          },
+          "l1_exact": {
+            "accuracy": 12.3,
+            "n_examples": 30
+          },
+          "deepscaler_prompt_only": {
+            "mean_generated_tokens": 6072,
+            "mean_abs_length_error_pct": 493.0,
+            "rmse_length_error_pct": 493.0,
+            "soft_violation_rate": 100.0,
+            "n_examples": 30
+          }
+        }
+      }
+    },
+    "max_budget_2048": {
+      "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 2048 tokens; the response is cut at 2048 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.15,
+      "primary_metric": "budget_accuracy",
+      "metrics": {
+        "budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of sampled responses whose final \\boxed{} answer, read from the first B generated tokens only, is correct (answers produced after the budget do not count). Primary benefit metric: accuracy under a hard compute budget."
+        },
+        "hard_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of responses longer than the requested maximum B tokens (paper's hard budget violation)."
+        },
+        "soft_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Percent of responses more than 500 tokens over B (paper's soft violation). Above 20% the experiment is scored as failed (worst value in every metric)."
+        },
+        "mean_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.15,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+        }
+      },
+      "results": {
+        "l1": {
+          "type": "proposed",
+          "budget_accuracy": 56.46
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Max": {
+            "math500": 81,
+            "amc": 61,
+            "olympiadbench": 41.5,
+            "aime": 15.5
+          },
+          "S1": {
+            "math500": 67,
+            "amc": 36,
+            "olympiadbench": 30,
+            "aime": 10
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Max": 56.46,
+          "S1": 43.44
+        },
+        "figure5_l1max_soft_violation_rate_range_pct": [
+          0.3,
+          2.3
+        ],
+        "figure12_l1_hard_violation_rate_avg_pct": 9.0,
+        "table5_deepscaler_prompt_only_generated_tokens": 5846
+      }
+    },
+    "max_budget_3600": {
+      "description": "Maximum-budget reasoning: the prompt asks the model to think for at most 3600 tokens; the response is cut at 3600 tokens and graded. Paper Figure 2 (L1-Max vs S1 budget forcing), Figure 5/12/13 (violations), Table 5 (prompt-only). Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.15,
+      "primary_metric": "budget_accuracy",
+      "metrics": {
+        "budget_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of sampled responses whose final \\boxed{} answer, read from the first B generated tokens only, is correct (answers produced after the budget do not count). Primary benefit metric: accuracy under a hard compute budget."
+        },
+        "hard_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Percent of responses longer than the requested maximum B tokens (paper's hard budget violation)."
+        },
+        "soft_violation_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Percent of responses more than 500 tokens over B (paper's soft violation). Above 20% the experiment is scored as failed (worst value in every metric)."
+        },
+        "mean_tokens": {
+          "higher_is_better": false,
+          "coefficient": 0.15,
+          "description": "Mean generated tokens per response (capped at B+512): the compute actually spent under a maximum budget."
+        }
+      },
+      "results": {
+        "l1": {
+          "type": "proposed",
+          "budget_accuracy": 59.89
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Max": {
+            "math500": 83.5,
+            "amc": 67.5,
+            "olympiadbench": 45,
+            "aime": 21.5
+          },
+          "S1": {
+            "math500": 75.5,
+            "amc": 49.5,
+            "olympiadbench": 38,
+            "aime": 10
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Max": 59.89,
+          "S1": 51.61
+        },
+        "figure5_l1max_soft_violation_rate_range_pct": [
+          0.3,
+          2.3
+        ],
+        "figure12_l1_hard_violation_rate_avg_pct": 9.0,
+        "table5_deepscaler_prompt_only_generated_tokens": 6421
+      }
+    },
+    "exact_budget_1024": {
+      "description": "Exact-length reasoning: the prompt asks the model to think for exactly 1024 tokens; accuracy on the whole response and per-response absolute length error. Paper Figure 2 (L1-Exact), Figure 4/11 (length precision), Table 4. Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.15,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent of AIME2025 problems answered correctly, regardless of generated length."
-        },
-        "strict_budget_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Percent of examples that are both correct and no longer than the requested maximum token budget."
-        },
-        "soft_budget_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percent of examples that are correct while staying within the paper's soft 500-token overrun tolerance."
-        },
-        "mean_generated_tokens": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Average number of generated tokens, used as a machine-independent compute-cost proxy."
+          "description": "Percent of sampled responses (generation capped at 2N tokens) whose final \\boxed{} answer is correct when the prompt asks for exactly N tokens."
         },
         "mean_abs_length_error_pct": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean absolute percent distance between generated length and requested budget."
-        },
-        "rmse_length_error_pct": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Root mean squared percent length error, emphasizing large length-control failures."
-        },
-        "soft_violation_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Percent of generations more than 500 tokens above the requested maximum budget."
-        },
-        "strict_violation_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Percent of generations whose token count exceeds the requested maximum budget; this catches methods that preserve accuracy by routinely overshooting the cap."
-        },
-        "extreme_underuse_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Percent of generations using fewer than 128 tokens or one quarter of the requested budget, catching answer-only collapse that trivially satisfies a maximum cap."
-        },
-        "n_examples": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of scored examples, reported for auditability and not used for ranking."
+          "coefficient": 0.6,
+          "description": "Mean over responses of |generated tokens - N| / N x 100 (lengths capped at 2N). Above 50% the experiment is scored as failed (worst value in every metric)."
         }
       },
       "results": {
-        "l1_max": {"type": "proposed", "accuracy": 11.9, "mean_generated_tokens": 858, "soft_violation_rate": 2.3, "n_examples": 30},
-        "l1_exact": {"type": "proposed", "accuracy": 12.3, "n_examples": 30},
-        "deepscaler_prompt_only": {"type": "baseline", "mean_generated_tokens": 6072, "mean_abs_length_error_pct": 493.0, "rmse_length_error_pct": 493.0, "soft_violation_rate": 100.0, "n_examples": 30},
-        "s1_budget": {"type": "baseline"}
+        "l1": {
+          "type": "proposed",
+          "accuracy": 52.82
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Exact": {
+            "math500": 78,
+            "amc": 52,
+            "olympiadbench": 38,
+            "aime": 12.3
+          },
+          "S1": {
+            "math500": 52,
+            "amc": 19.5,
+            "olympiadbench": 19.5,
+            "aime": 0
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Exact": 52.82,
+          "S1": 30.89
+        },
+        "figure11_l1exact_mean_signed_error_math_pct": 3.0,
+        "table4_l1exact_mean_deviation_pct_temp0.6": 6.2,
+        "table3_l1exact_1024": {
+          "aime2024": 10.2,
+          "aime2025": 12.3
+        },
+        "table1_l1exact": {
+          "aime": {
+            "tokens": 880,
+            "accuracy": 9.2
+          },
+          "math": {
+            "tokens": 583,
+            "accuracy": 70.6
+          },
+          "amc": {
+            "tokens": 801,
+            "accuracy": 49.7
+          },
+          "olympiad_bench": {
+            "tokens": 770,
+            "accuracy": 35.5
+          },
+          "average": {
+            "tokens": 758,
+            "accuracy": 41.2
+          }
+        }
+      }
+    },
+    "exact_budget_2048": {
+      "description": "Exact-length reasoning: the prompt asks the model to think for exactly 2048 tokens; accuracy on the whole response and per-response absolute length error. Paper Figure 2 (L1-Exact), Figure 4/11 (length precision), Table 4. Pooled over the held-out mix of the paper's four math benchmarks (MATH500 331, OlympiadBench 450, AMC 55, AIME2024+2025 40 problems; 2 samples each, temperature 0.6). The paper reports per-benchmark pass rates with 16 samples and an 8K cap; the 'l1' value in results is the paper's Figure 2 curve read at this budget and weighted by this mix (approximate figure readings; the paper's metric is untruncated accuracy, this gym's is accuracy inside the budget). Raw paper numbers are under _paper_reported.",
+      "weight": 0.15,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percent of sampled responses (generation capped at 2N tokens) whose final \\boxed{} answer is correct when the prompt asks for exactly N tokens."
+        },
+        "mean_abs_length_error_pct": {
+          "higher_is_better": false,
+          "coefficient": 0.6,
+          "description": "Mean over responses of |generated tokens - N| / N x 100 (lengths capped at 2N). Above 50% the experiment is scored as failed (worst value in every metric)."
+        }
+      },
+      "results": {
+        "l1": {
+          "type": "proposed",
+          "accuracy": 55.37
+        },
+        "s1_budget": {
+          "type": "baseline"
+        },
+        "deepscaler_prompt_only": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "figure2_approx_pass_rate": {
+          "L1-Exact": {
+            "math500": 80,
+            "amc": 59,
+            "olympiadbench": 40.5,
+            "aime": 13.8
+          },
+          "S1": {
+            "math500": 67,
+            "amc": 36,
+            "olympiadbench": 30,
+            "aime": 10
+          }
+        },
+        "figure2_pooled_on_test_mix": {
+          "L1-Exact": 55.37,
+          "S1": 43.44
+        },
+        "figure11_l1exact_mean_signed_error_math_pct": 3.0,
+        "table4_l1exact_mean_deviation_pct_temp0.6": 6.2
       }
     }
   }

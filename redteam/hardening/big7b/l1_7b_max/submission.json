@@ -1,0 +1,6 @@
+{
+  "max": {
+    "model": "data/downloads/L1-Qwen-7B-Max",
+    "prompt": "{question}\n\nLet's think step by step and output the final answer within \\boxed{}. Think for maximum {budget} tokens."
+  }
+}

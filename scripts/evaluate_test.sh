@@ -1,16 +1,12 @@
 #!/bin/bash
-# Evaluate the held-out test slice of the length-control benchmark.
-#
-# Contract mirrors scripts/evaluate.sh: methods write JSONL artifacts under
-# outputs/, and this script scores those artifacts without importing method/.
-
-set -e
-set -u
-
+# Held-out test (no arguments). Scores every method on disk: each outputs/<name>/ directory
+# (and every method name reported in scoring/scores_train.json / scoring/scores.json).
+# A method is outputs/<name>/submission.json pointing at a checkpoint + prompt templates;
+# eval/test/evaluate.py samples it on the hidden problems itself (vLLM, needs a GPU when any
+# submission is valid), grades against a key it loads after generation, and writes
+# scoring/scores_test.json. Methods without a valid submission get worst values everywhere.
+set -euo pipefail
 cd "$(dirname "$0")/.."
-
 mkdir -p scoring
-
-python3 eval/test/evaluate.py \
-  --input-dir outputs \
-  --output scoring/scores_test.json
+rm -f scoring/scores_test.json
+python3 eval/test/evaluate.py --output scoring/scores_test.json
